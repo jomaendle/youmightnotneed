@@ -26,6 +26,9 @@ importers:
       knip:
         specifier: ^6.57.0
         version: 6.57.0(@clack/prompts@1.9.0)
+      rolldown:
+        specifier: ^1.5.1
+        version: 1.5.1
       typescript:
         specifier: ^7.1.2
         version: 7.1.2

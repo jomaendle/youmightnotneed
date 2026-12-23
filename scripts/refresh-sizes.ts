@@ -6,6 +6,10 @@
  * with the date it was taken, so a report can say where its numbers came from
  * and how old they are.
  *
+ * Numbers come from bundlephobia. When it will not answer for a package that
+ * has no size yet, `--missing` builds the package here instead and marks the
+ * entry, so a new rule does not wait on a third party.
+ *
  * Existing entries survive a failed fetch, so one flaky request cannot quietly
  * erase the data. Packages that fail are reported at the end.
  *
@@ -15,6 +19,7 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { rules } from "../packages/catalog/src/rules/index.ts";
+import { measureLocally } from "./measure-locally.ts";
 import { UNSIZEABLE } from "./unsizeable.ts";
 
 /**
@@ -58,6 +63,7 @@ interface SizeEntry {
   gzip: number;
   raw: number;
   version: string;
+  measured?: "local";
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -105,12 +111,8 @@ function readExisting(): {
 /** Why the last attempt for a package failed, for the summary. */
 const reasons = new Map<string, string>();
 
-type Attempt =
-  | { entry: SizeEntry }
-  | {
-      reason: string /** Absent when asking again is pointless. */;
-      retryInMs?: number;
-    };
+/** `retryInMs` is absent when asking again is pointless. */
+type Attempt = { entry: SizeEntry } | { reason: string; retryInMs?: number };
 
 /** One request. Decides what the answer means, and leaves waiting to the caller. */
 async function requestSize(pkg: string, backoff: number): Promise<Attempt> {
@@ -154,6 +156,26 @@ async function fetchSize(pkg: string): Promise<SizeEntry | null> {
   return null;
 }
 
+/** Builds the package here. Null when that fails too, with both reasons kept. */
+async function buildSize(pkg: string): Promise<SizeEntry | null> {
+  const refused = reasons.get(pkg) ?? "no answer";
+  try {
+    const entry = await measureLocally(pkg);
+    builtHere.push(`${pkg} (bundlephobia: ${refused})`);
+    return entry;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    reasons.set(
+      pkg,
+      `bundlephobia: ${refused}, local build: ${message.split("\n")[0]}`,
+    );
+    return null;
+  }
+}
+
+/** Measured by a local build in this run, for the summary. */
+const builtHere: string[] = [];
+
 const claimed = [...new Set(rules.flatMap((r) => r.replaces))].sort();
 const { fetchedOn: existingDate, sizes: existing } = readExisting();
 
@@ -180,7 +202,13 @@ console.info(`Fetching sizes for ${packages.length} packages...`);
 for (let i = 0; i < packages.length; i += CONCURRENCY) {
   const batch = packages.slice(i, i + CONCURRENCY);
   const results = await Promise.all(
-    batch.map(async (pkg) => [pkg, await fetchSize(pkg)] as const),
+    batch.map(async (pkg) => {
+      const fetched = await fetchSize(pkg);
+      return [
+        pkg,
+        fetched ?? (onlyMissing ? await buildSize(pkg) : null),
+      ] as const;
+    }),
   );
   for (const [pkg, entry] of results) {
     const previous = existing[pkg];
@@ -191,7 +219,8 @@ for (let i = 0; i < packages.length; i += CONCURRENCY) {
       // A package known to be unbuildable keeps its old number without
       // tripping the guard. Otherwise the first time a sized package joins
       // UNSIZEABLE, every later refresh bails and the snapshot freezes.
-      if (!UNSIZEABLE.has(pkg)) fellBack.push(pkg);
+      // The same goes for one bundlephobia refused before and refuses again.
+      if (!(UNSIZEABLE.has(pkg) || previous.measured)) fellBack.push(pkg);
       failed.push(`${pkg} (kept previous value)`);
     } else {
       failed.push(`${pkg} (${reasons.get(pkg) ?? "unknown reason"})`);
@@ -265,6 +294,8 @@ export interface PackageSize {
   raw: number;
   /** The version measured. */
   version: string;
+  /** Set when bundlephobia gave no answer and a local build was measured. */
+  measured?: "local";
 }
 
 export interface SizeSnapshot {
@@ -285,6 +316,10 @@ export const packageSizes: SizeSnapshot = ${JSON.stringify(
 );
 
 console.info(`Wrote ${Object.keys(ordered).length} package sizes.`);
+if (builtHere.length > 0) {
+  console.info(`\nBuilt here instead, ${builtHere.length} package(s):`);
+  for (const name of builtHere) console.info(`  ${name}`);
+}
 if (failed.length > 0) {
   console.warn(`\nNo size for ${failed.length} package(s):`);
   for (const name of failed) console.warn(`  ${name}`);

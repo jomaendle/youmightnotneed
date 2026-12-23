@@ -72,7 +72,7 @@ Do these in order. Stopping early is fine, and stopping early is common.
 - That a package is bad. Most of these libraries were the right answer when
   they were written, and several still are.
 - That the sizes are a saving. They are the package's own weight,
-  minified and gzipped, from bundlephobia. Tree shaking, shared dependencies
+  minified and gzipped, from bundlephobia or a local build. Tree shaking, shared dependencies
   and partial imports all move the real number down.
 - That a missing rule means no native equivalent exists. The catalog only
   covers cases where the platform replaces a library outright, and it is
@@ -84,5 +84,5 @@ Do these in order. Stopping early is fine, and stopping early is common.
 Every report prints where its data came from and when. Baseline status is
 derived from `web-features` at build time and committed as a snapshot, so it
 is reviewable in a diff and never hardcoded. Sizes come from bundlephobia on
-the same schedule. If a report's dates look old, the numbers are old, and the
+the same schedule, or from a local build where it has no answer. If a report's dates look old, the numbers are old, and the
 support tiers may have moved up since.

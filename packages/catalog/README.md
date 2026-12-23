@@ -72,7 +72,8 @@ required feature, and `baseline.limitedBy` names it.
 ## Sizes
 
 `replaceableBytes` is minified and gzipped, from a dated snapshot in
-`packageSizes`. It is `null` when nothing matched has a measurement, so you can
+`packageSizes`. The numbers come from bundlephobia, and an entry marked
+`measured: "local"` was built and gzipped by this project instead. `replaceableBytes` is `null` when nothing matched has a measurement, so you can
 say "size unknown" rather than "0 kB". Phrase totals as "up to": a package
 being installed is not proof that the native approach covers how it is used.
 
