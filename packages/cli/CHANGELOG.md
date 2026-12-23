@@ -1,5 +1,12 @@
 # youmightnotneed
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies [[`6b8f582`](https://github.com/jomaendle/youmightnotneed/commit/6b8f582b91dae11c02a0503f258fbe2ac67b4c11), [`6b8f582`](https://github.com/jomaendle/youmightnotneed/commit/6b8f582b91dae11c02a0503f258fbe2ac67b4c11), [`6b8f582`](https://github.com/jomaendle/youmightnotneed/commit/6b8f582b91dae11c02a0503f258fbe2ac67b4c11)]:
+  - @jomae/catalog@0.11.0
+
 ## 0.4.0
 
 ### Minor Changes

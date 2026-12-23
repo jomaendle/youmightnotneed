@@ -1,5 +1,14 @@
 # youmightnotneed-mcp
 
+## 0.5.1
+
+### Patch Changes
+
+- [#63](https://github.com/jomaendle/youmightnotneed/pull/63) [`6b8f582`](https://github.com/jomaendle/youmightnotneed/commit/6b8f582b91dae11c02a0503f258fbe2ac67b4c11) Thanks [@jomaendle](https://github.com/jomaendle)! - Raise the minimum versions of `zod` and `@modelcontextprotocol/sdk` past their
+  published security advisories.
+- Updated dependencies [[`6b8f582`](https://github.com/jomaendle/youmightnotneed/commit/6b8f582b91dae11c02a0503f258fbe2ac67b4c11), [`6b8f582`](https://github.com/jomaendle/youmightnotneed/commit/6b8f582b91dae11c02a0503f258fbe2ac67b4c11), [`6b8f582`](https://github.com/jomaendle/youmightnotneed/commit/6b8f582b91dae11c02a0503f258fbe2ac67b4c11)]:
+  - @jomae/catalog@0.11.0
+
 ## 0.5.0
 
 ### Minor Changes
