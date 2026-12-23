@@ -8,13 +8,12 @@ import type { PackageJsonLike } from "@jomae/catalog";
  */
 
 export type ParseResult =
-  | { ok: true; pkg: PackageJsonLike }
-  | { ok: false; error: string };
+  { ok: true; pkg: PackageJsonLike } | { ok: false; error: string };
 
 const MAX_INPUT_BYTES = 500_000;
 
 /** npm package names: optionally scoped, lowercase. */
-const NPM_NAME = /^(?:@[a-z0-9][a-z0-9-._]*\/)?[a-z0-9][a-z0-9-._]*$/;
+const NPM_NAME = /^(?:@[a-z0-9][a-z0-9-._]*\/)?[a-z0-9][a-z0-9-._]*$/u;
 
 /**
  * Anything npm accepts on the right-hand side of a dependency: a semver range,
@@ -134,7 +133,7 @@ function trimTrailingSlashes(value: string): string {
   while (end > 0 && value.charCodeAt(end - 1) === 47) end -= 1;
   return value.slice(0, end);
 }
-const GIT_SUFFIX = /\.git$/;
+const GIT_SUFFIX = /\.git$/u;
 
 /**
  * GitHub owner names are alphanumeric with inner hyphens, so no dots. That is
@@ -143,7 +142,7 @@ const GIT_SUFFIX = /\.git$/;
 const SHORTHAND = /^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)\/([\w.-]+)$/i;
 
 /** A bare github.com host prefix, with or without www. */
-const GITHUB_PREFIX = /^(?:www\.)?github\.com\//i;
+const GITHUB_PREFIX = /^(?:www\.)?github\.com\//iu;
 
 function isGitHubHost(hostname: string): boolean {
   return hostname === "github.com" || hostname === "www.github.com";

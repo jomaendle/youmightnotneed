@@ -102,7 +102,7 @@ function Headline({ query, count }: { query: string; count: number }) {
 
 function TooShort() {
   return (
-    <p className="max-w-[58ch] text-fg-muted">
+    <p className="text-fg-muted max-w-[58ch]">
       One letter matches most of the catalog, so the search waits for{" "}
       {MIN_QUERY_LENGTH}. Keep typing, or{" "}
       <Link href="/packages">browse the {ALL_PACKAGES.length} names</Link>.
@@ -113,7 +113,7 @@ function TooShort() {
 function Prompt() {
   return (
     <div className="space-y-5">
-      <p className="max-w-[58ch] text-fg-muted text-lede">
+      <p className="text-fg-muted text-lede max-w-[58ch]">
         {ALL_PACKAGES.length} package names across {rules.length} rules. Type
         one you have installed, or the feature you are looking for.
       </p>
@@ -122,7 +122,7 @@ function Prompt() {
           Browse all {ALL_PACKAGES.length} package names
         </Link>
       </p>
-      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-2 text-metadata">
+      <p className="text-metadata flex flex-wrap items-baseline gap-x-3 gap-y-2">
         <span className="text-fg-faint">Try</span>
         {EXAMPLES.map((name) => (
           <Link
@@ -130,7 +130,7 @@ function Prompt() {
             // A UrlObject rather than a template literal: typed routes do not
             // accept a query string spliced into the path.
             href={{ pathname: "/search", query: { q: name } }}
-            className="plain font-mono text-fg-muted no-underline hover:text-fg hover:underline"
+            className="plain text-fg-muted hover:text-fg font-mono no-underline hover:underline"
           >
             {name}
           </Link>
@@ -142,10 +142,10 @@ function Prompt() {
 
 function NoMatch({ query }: { query: string }) {
   return (
-    <div className="max-w-[58ch] space-y-3 text-fg-muted">
+    <div className="text-fg-muted max-w-[58ch] space-y-3">
       <p>
         The catalog has {ALL_PACKAGES.length} package names in it and{" "}
-        <span className="font-mono text-fg">{query}</span> is not one of them.
+        <span className="text-fg font-mono">{query}</span> is not one of them.
         That is a gap in the catalog rather than a verdict on the package.
       </p>
       <p>
@@ -180,11 +180,11 @@ function Result({ result }: { result: SearchResult }) {
           <span className="group-hover:underline">{rule.title}</span>
           <BaselineBadge status={resolveBaseline(rule).status} short={true} />
         </span>
-        <span className="block font-mono text-accent text-metadata">
+        <span className="text-accent text-metadata block font-mono">
           {rule.native}
         </span>
         {packages.length === 0 ? null : (
-          <span className="block font-mono text-fg-faint text-metadata">
+          <span className="text-fg-faint text-metadata block font-mono">
             {packages.join(", ")}
           </span>
         )}

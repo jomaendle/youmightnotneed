@@ -8,8 +8,8 @@
  */
 
 /** Top level so it is compiled once: proxy.ts calls this per /rules request. */
-const QUALITY = /^q=(\d*\.?\d+)$/;
-const IS_QUALITY = /^q=/;
+const QUALITY = /^q=(\d*\.?\d+)$/u;
+const IS_QUALITY = /^q=/u;
 
 interface AcceptEntry {
   type: string;
@@ -27,7 +27,7 @@ function parseAccept(header: string): AcceptEntry[] {
       // parameter names case-insensitive, and `Q = 0.1` is a spelling this
       // has to read rather than skip.
       const q = parameters
-        .map((parameter) => parameter.toLowerCase().replace(/\s/g, ""))
+        .map((parameter) => parameter.toLowerCase().replace(/\s/gu, ""))
         .find((parameter) => IS_QUALITY.test(parameter));
 
       return {

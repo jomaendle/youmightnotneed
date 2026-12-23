@@ -33,7 +33,7 @@ export function PartialSupportNote({
 
   return (
     <div className="w-full">
-      <p className="mb-2 max-w-[62ch] text-fg-muted text-metadata">
+      <p className="text-fg-muted text-metadata mb-2 max-w-[62ch]">
         web-features publishes no version for {feature.name} as a whole, because
         a small part of it has not shipped anywhere. These are the versions for{" "}
         <code className="font-mono">{partial.key}</code>, the part this{" "}

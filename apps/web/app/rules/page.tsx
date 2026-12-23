@@ -151,13 +151,13 @@ export default function RulesPage() {
     <div className="space-y-10">
       <JsonLd data={buildRulesGraph()} />
       <header>
-        <h1 className="mb-4 text-page-title">The rule catalog</h1>
-        <p className="max-w-[60ch] text-fg-muted text-lede">
+        <h1 className="text-page-title mb-4">The rule catalog</h1>
+        <p className="text-fg-muted text-lede max-w-[60ch]">
           {rules.length} rules. Each maps a set of npm packages to the native
           approach that covers the same ground, and states where the package is
           still the better choice.
         </p>
-        <p className="mt-3 text-compact">
+        <p className="text-compact mt-3">
           <Link href="/packages">
             Or browse the {ALL_PACKAGES.length} package names
           </Link>
@@ -189,7 +189,7 @@ export default function RulesPage() {
             are actually on screen. Padding could not tell the difference.
           */}
         <div className="flex flex-col gap-10">
-          <p className="catalog-empty max-w-[52ch] text-fg-muted">
+          <p className="catalog-empty text-fg-muted max-w-[52ch]">
             Nothing matches that combination. Widen one of the filters to see
             the rest of the catalog.
           </p>
@@ -208,7 +208,7 @@ export default function RulesPage() {
                   <h2 className="text-section">{tier.verdict}</h2>
                   <BaselineBadge status={tier.status} short={true} />
                 </div>
-                <p className="mb-2 max-w-[60ch] text-compact text-fg-muted">
+                <p className="text-compact text-fg-muted mb-2 max-w-[60ch]">
                   {tier.note}
                 </p>
 
@@ -227,7 +227,7 @@ export default function RulesPage() {
                         <span className="block group-hover:underline">
                           {rule.title}
                         </span>
-                        <span className="block font-mono text-accent text-metadata">
+                        <span className="text-accent text-metadata block font-mono">
                           {rule.native}
                         </span>
                         <span className="text-fg-faint text-metadata tabular-nums">
@@ -248,8 +248,8 @@ export default function RulesPage() {
       </div>
 
       <section className="hairline pt-8">
-        <h2 className="mb-2 text-subsection">Why a rule sits in a tier</h2>
-        <p className="max-w-[62ch] text-compact text-fg-muted">
+        <h2 className="text-subsection mb-2">Why a rule sits in a tier</h2>
+        <p className="text-compact text-fg-muted max-w-[62ch]">
           A rule is only as available as its least-supported required feature. A
           tooltip needs the Popover API and CSS anchor positioning, and anchor
           positioning has not reached Baseline, so the whole rule reads as

@@ -276,7 +276,7 @@ const skillDoc = join(
 );
 try {
   const doc = readFileSync(skillDoc, "utf8");
-  const hardcoded = doc.match(/\b\d+\s+(?:rules|packages)\b/);
+  const hardcoded = doc.match(/\b\d+\s+(?:rules|packages)\b/u);
   if (hardcoded) {
     errors.push(
       `skills/youmightnotneed/SKILL.md hardcodes "${hardcoded[0]}". Counts live in the generated references/catalog.md, or they go stale the next time a rule lands.`,

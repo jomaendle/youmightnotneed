@@ -31,7 +31,7 @@ describe("ARD manifest", () => {
       );
       expect(entry.displayName).not.toBe("");
       // A media type, not a label.
-      expect(entry.type).toMatch(/^[a-z]+\/[a-z0-9.+-]+$/);
+      expect(entry.type).toMatch(/^[a-z]+\/[a-z0-9.+-]+$/u);
       // Exactly one of url and data.
       expect(
         Number(entry.url !== undefined) + Number(entry.data !== undefined),
@@ -65,7 +65,7 @@ describe("ARD manifest", () => {
       join(WEB, "../../packages/mcp/src/server.ts"),
       "utf8",
     );
-    const tools = [...source.matchAll(/registerTool\(\s*"([a-z_]+)"/g)].map(
+    const tools = [...source.matchAll(/registerTool\(\s*"([a-z_]+)"/gu)].map(
       (match) => match[1],
     );
     const entry = entries.find((e) => e.identifier.endsWith(":server:mcp"));
@@ -92,7 +92,7 @@ describe("skill archive", () => {
   it("is listed in the index the way the RFC asks", () => {
     expect(index.$schema).toMatch(/^https:\/\/.+\/schema\.json$/);
     expect(skill.type).toBe("archive");
-    expect(skill.name).toMatch(/^[a-z0-9-]{1,64}$/);
+    expect(skill.name).toMatch(/^[a-z0-9-]{1,64}$/u);
     expect(skill.description.length).toBeLessThanOrEqual(1024);
     expect(skill.url).toBe(
       `${site.url}/.well-known/agent-skills/youmightnotneed.tar.gz`,

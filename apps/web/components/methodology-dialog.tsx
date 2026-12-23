@@ -48,7 +48,7 @@ export function MethodologyDialog({
         type="button"
         command="show-modal"
         commandfor={DIALOG_ID}
-        className="cursor-pointer text-fg-faint text-metadata underline decoration-dotted underline-offset-4 hover:text-fg"
+        className="text-fg-faint text-metadata hover:text-fg cursor-pointer underline decoration-dotted underline-offset-4"
       >
         How this is measured
       </InvokerButton>
@@ -57,12 +57,12 @@ export function MethodologyDialog({
         <div className="p-6">
           <h2
             id="methodology-title"
-            className="mb-4 text-section tracking-tight"
+            className="text-section mb-4 tracking-tight"
           >
             How this is measured
           </h2>
 
-          <div className="space-y-3 text-compact text-fg-muted">
+          <div className="text-compact text-fg-muted space-y-3">
             <p>
               Your dependency names are matched against the catalog. Version
               ranges are ignored, nothing else in the file is read, and nothing
@@ -90,7 +90,7 @@ export function MethodologyDialog({
               type="button"
               command="close"
               commandfor={DIALOG_ID}
-              className="cursor-pointer rounded-md border border-border-strong px-3 py-1.5 text-compact hover:border-fg-faint"
+              className="border-border-strong text-compact hover:border-fg-faint cursor-pointer rounded-md border px-3 py-1.5"
             >
               Close
             </InvokerButton>

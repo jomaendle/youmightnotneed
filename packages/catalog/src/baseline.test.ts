@@ -68,7 +68,7 @@ describe("resolveFeature", () => {
   });
 
   it("carries a spec link when web-features has one", () => {
-    expect(resolveFeature("dialog").spec).toMatch(/^https:\/\//);
+    expect(resolveFeature("dialog").spec).toMatch(/^https:\/\//u);
   });
 
   it("carries per-browser minimum versions for every tracked browser", () => {
@@ -223,8 +223,8 @@ describe("ranking and labels", () => {
 
 describe("data provenance", () => {
   it("exposes the snapshot date and web-features version", () => {
-    expect(BASELINE_DATA_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(WEB_FEATURES_VERSION).toMatch(/^\d+\.\d+\.\d+/);
+    expect(BASELINE_DATA_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    expect(WEB_FEATURES_VERSION).toMatch(/^\d+\.\d+\.\d+/u);
   });
 });
 
@@ -323,7 +323,7 @@ describe("features web-features publishes no aggregate for", () => {
       // A stand-in, when there is one, names a compat key and carries at
       // least one real version. Otherwise there is nothing to stand in for.
       if (f.partialSupport === null) continue;
-      expect(f.partialSupport.key, f.id).toMatch(/\./);
+      expect(f.partialSupport.key, f.id).toMatch(/\./u);
       expect(
         Object.values(f.partialSupport.support).some((v) => v !== null),
         f.id,
@@ -433,7 +433,7 @@ describe("the real catalog keeps tier and crossing date in step", () => {
       // A derived rule that has crossed must be able to say when. A
       // manualBaseline has no features, so it legitimately cannot.
       if (info.source === "web-features" && info.features.length > 0) {
-        expect(since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(since).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
       }
     },
   );

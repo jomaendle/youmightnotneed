@@ -20,14 +20,14 @@ export async function Snippet({
   });
 
   return (
-    <figure className="overflow-hidden rounded-lg border border-border bg-bg-subtle">
+    <figure className="border-border bg-bg-subtle overflow-hidden rounded-lg border">
       {label === undefined ? null : (
-        <figcaption className="border-border border-b px-4 py-2 font-mono text-fg-faint text-metadata">
+        <figcaption className="border-border text-fg-faint text-metadata border-b px-4 py-2 font-mono">
           {label}
         </figcaption>
       )}
       <div
-        className="snippet-shiki overflow-x-auto p-4 text-compact leading-relaxed"
+        className="snippet-shiki text-compact overflow-x-auto p-4 leading-relaxed"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki output, generated at build time from our own rule data, never from user input.
         dangerouslySetInnerHTML={{ __html: html }}
       />

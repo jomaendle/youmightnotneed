@@ -14,21 +14,22 @@
   "dependencies": {
     "@jomae/catalog": "workspace:*",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "next": "^16.3.3",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "@vercel/speed-insights": "^2.1.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^24.13.3",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitest/coverage-v8": "^4.1.11",
-    "postcss": "^8.5.26",
-    "shiki": "^4.4.3",
-    "tailwindcss": "^4.3.3",
-    "vitest": "^4.1.11",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "postcss": "^8.5.35",
+    "shiki": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
     "youmightnotneed": "workspace:*",
     "youmightnotneed-mcp": "workspace:*"
   }

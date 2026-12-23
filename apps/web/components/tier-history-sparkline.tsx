@@ -102,7 +102,7 @@ export function TierHistorySparkline({
           {Math.round(latestShare.newly)}% newly available,{" "}
           {Math.round(latestShare.limited)}% limited.
         </p>
-        <p className="mt-1 text-fg-faint text-metadata">
+        <p className="text-fg-faint text-metadata mt-1">
           Tracking started in {formatMonth(latest.month)}. Check back next month
           for a trend.
         </p>
@@ -164,7 +164,7 @@ export function TierHistorySparkline({
         ))}
       </ul>
 
-      <p className="mt-2 text-fg-faint text-metadata">
+      <p className="text-fg-faint text-metadata mt-2">
         Tracked since {formatMonth(first.month)}.
       </p>
     </div>

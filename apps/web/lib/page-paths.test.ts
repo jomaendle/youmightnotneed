@@ -5,7 +5,7 @@ import { PAGE_PATHS, SITEMAP_PATHS } from "./page-paths";
 
 const APP = resolve(import.meta.dirname, "../app");
 
-const PAGE_FILE = /^page\.(tsx|ts|jsx|js|mdx)$/;
+const PAGE_FILE = /^page\.(tsx|ts|jsx|js|mdx)$/u;
 
 /** Dynamic routes the proxy handles itself, so PAGE_PATHS need not list them. */
 const DYNAMIC_PAGES = ["/rules/[id]"];

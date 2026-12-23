@@ -111,7 +111,7 @@ if (missing.length > 0) {
 /** Dates arrive as YYYY-MM-DD, sometimes prefixed with a range marker. */
 function cleanDate(value: string | undefined): string | null {
   if (!value) return null;
-  const match = /\d{4}-\d{2}-\d{2}/.exec(value);
+  const match = /\d{4}-\d{2}-\d{2}/u.exec(value);
   return match ? match[0] : null;
 }
 

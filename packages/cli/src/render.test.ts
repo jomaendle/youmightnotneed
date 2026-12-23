@@ -52,7 +52,7 @@ describe("renderReport", () => {
 
   it("still signposts the conditions when not verbose", () => {
     const output = render({ dependencies: { swiper: "^11.0.0" } }, false);
-    expect(output).toMatch(/keep it if \d+ conditions? apply/);
+    expect(output).toMatch(/keep it if \d+ conditions? apply/u);
   });
 
   it("names the feature that caps a multi-feature rule", () => {
@@ -143,7 +143,7 @@ describe("guide references", () => {
     };
     const guides = parsed.findings[0]?.guides ?? [];
     expect(guides.length).toBeGreaterThan(0);
-    expect(guides[0]?.url).toMatch(/^https:\/\//);
+    expect(guides[0]?.url).toMatch(/^https:\/\//u);
     expect(guides[0]?.category).not.toBe("");
   });
 });
@@ -209,7 +209,7 @@ describe("condition count grammar", () => {
         verbose: false,
       },
     );
-    expect(output).toMatch(/keep it if \d+ conditions apply/);
+    expect(output).toMatch(/keep it if \d+ conditions apply/u);
   });
 });
 
@@ -357,7 +357,7 @@ describe("renderJson carries the crossing date", () => {
       renderJson(analyze({ dependencies: { axios: "^1.6.0" } }), provenance),
     ) as { findings: Array<{ baseline: { since: string | null } }> };
 
-    expect(parsed.findings[0]?.baseline.since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(parsed.findings[0]?.baseline.since).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
   });
 });
 

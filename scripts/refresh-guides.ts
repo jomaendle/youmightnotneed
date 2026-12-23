@@ -43,7 +43,7 @@ const USER_AGENT =
   "youmightnotneed/refresh-guides (+https://github.com/jomaendle/youmightnotneed)";
 
 /** Guides live at skills/modern-web-guidance/guides/<category>/<id>.md. */
-const GUIDE_PATH = /\/guides\/([a-z0-9-]+)\/([a-z0-9-]+)\.md$/;
+const GUIDE_PATH = /\/guides\/([a-z0-9-]+)\/([a-z0-9-]+)\.md$/u;
 
 /**
  * Lists the file paths in a gzipped tarball. Only the headers are read, so

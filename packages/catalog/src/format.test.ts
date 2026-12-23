@@ -65,7 +65,7 @@ describe("formatConditional", () => {
     expect(text).toBe(
       "If you're using swiper for a horizontal gallery, CSS scroll-snap covers that case.",
     );
-    expect(text).not.toMatch(/delete/i);
+    expect(text).not.toMatch(/delete/iu);
   });
 });
 

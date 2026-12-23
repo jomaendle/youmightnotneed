@@ -138,7 +138,7 @@ function printRule(id: string): void {
  * the output says which date it used.
  */
 function readDate(value: string, flag: string): string {
-  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  const parts = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(value);
   if (parts) {
     // Round-tripping through Date rejects a well-formed impossible date such
     // as 2026-02-30, which the pattern alone accepts. UTC so the answer does

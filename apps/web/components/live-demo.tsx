@@ -9,8 +9,8 @@ import type { Demo } from "@/lib/demos";
  */
 export function LiveDemo({ demo, title }: { demo: Demo; title: string }) {
   return (
-    <figure className="overflow-hidden rounded-lg border border-border bg-bg-subtle">
-      <figcaption className="border-border border-b px-4 py-2 text-fg-faint text-metadata">
+    <figure className="border-border bg-bg-subtle overflow-hidden rounded-lg border">
+      <figcaption className="border-border text-fg-faint text-metadata border-b px-4 py-2">
         Live example
       </figcaption>
       <iframe

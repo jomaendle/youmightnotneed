@@ -125,7 +125,7 @@ describe("proxy", () => {
     it("ignores a trailing slash", () => {
       // NextURL keeps the slash on the clone; Next redirects it away first.
       expect(rewrittenTo(proxy(request("/nope/", "text/markdown")))).toMatch(
-        /^\/api\/md\/not-found\/?$/,
+        /^\/api\/md\/not-found\/?$/u,
       );
       expect(
         rewrittenTo(proxy(request("/about/", "text/markdown"))),

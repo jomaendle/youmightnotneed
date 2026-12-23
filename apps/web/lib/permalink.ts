@@ -23,11 +23,11 @@ const MAX_PROJECT_NAME = 80;
 const MAX_PACKAGES = 200;
 const MAX_PACKAGE_NAME = 214;
 
-const PLUS = /\+/g;
-const SLASH = /\//g;
-const TRAILING_EQUALS = /[=]+$/;
-const DASH = /-/g;
-const UNDERSCORE = /_/g;
+const PLUS = /\+/gu;
+const SLASH = /\//gu;
+const TRAILING_EQUALS = /[=]+$/u;
+const DASH = /-/gu;
+const UNDERSCORE = /_/gu;
 
 /** Base64url, without Buffer, so this works in Node and on the edge. */
 function toBase64Url(input: string): string {

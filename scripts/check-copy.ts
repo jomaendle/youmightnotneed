@@ -60,7 +60,7 @@ interface Check {
 const CHECKS: Check[] = [
   {
     name: "em dash",
-    pattern: /—/g,
+    pattern: /—/gu,
     hint: "Restructure the sentence. An em dash almost always joins two things that want to be separate sentences.",
   },
   {

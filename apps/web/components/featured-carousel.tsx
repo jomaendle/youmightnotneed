@@ -40,11 +40,11 @@ function CarouselCard({ rule }: { rule: Rule }) {
   return (
     <Link
       href={`/rules/${rule.id}`}
-      className="carousel-item plain flex h-full flex-col gap-2 rounded-lg border border-border bg-bg-subtle p-4 no-underline transition-colors hover:border-border-strong"
+      className="carousel-item plain border-border bg-bg-subtle hover:border-border-strong flex h-full flex-col gap-2 rounded-lg border p-4 no-underline transition-colors"
     >
       <span className="text-subsection">{rule.title}</span>
-      <span className="font-mono text-accent text-metadata">{rule.native}</span>
-      <span className="mt-auto pt-2 text-fg-faint text-metadata">
+      <span className="text-accent text-metadata font-mono">{rule.native}</span>
+      <span className="text-fg-faint text-metadata mt-auto pt-2">
         {rule.replaces.length}{" "}
         {rule.replaces.length === 1 ? "package" : "packages"}
         {weight > 0 ? `, up to ${formatBytes(weight)}` : ""}

@@ -16,7 +16,7 @@ export function TierHelp() {
       <button
         type="button"
         popoverTarget="tier-help"
-        className="anchor-trigger cursor-pointer text-fg-faint text-metadata underline decoration-dotted underline-offset-4 hover:text-fg"
+        className="anchor-trigger text-fg-faint text-metadata hover:text-fg cursor-pointer underline decoration-dotted underline-offset-4"
       >
         What do the tiers mean?
       </button>
@@ -30,7 +30,7 @@ export function TierHelp() {
               >
                 {tier.formal}
               </dt>
-              <dd className="mt-1 text-fg-muted">{tier.note}</dd>
+              <dd className="text-fg-muted mt-1">{tier.note}</dd>
             </div>
           ))}
         </dl>

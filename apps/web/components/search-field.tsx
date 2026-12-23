@@ -62,10 +62,10 @@ export function SearchField({
           placeholder="swiper, uuid, axios"
           spellCheck={false}
           {...(onPage ? {} : SEARCH_PARAM)}
-          className={`block w-full rounded-md border border-border bg-bg-subtle font-mono outline-none placeholder:text-fg-faint/55 focus-visible:border-fg-faint ${
+          className={`border-border bg-bg-subtle placeholder:text-fg-faint/55 focus-visible:border-fg-faint block w-full rounded-md border font-mono outline-none ${
             onPage
-              ? "px-3.5 py-2.5 text-compact"
-              : "mx-auto max-w-[18rem] px-3 py-1.5 text-metadata"
+              ? "text-compact px-3.5 py-2.5"
+              : "text-metadata mx-auto max-w-[18rem] px-3 py-1.5"
           }`}
         />
       </form>

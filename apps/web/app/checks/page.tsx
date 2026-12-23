@@ -46,10 +46,10 @@ export default function ChecksPage() {
   return (
     <div className="space-y-10">
       <header>
-        <h1 className="mb-4 text-page-title">
+        <h1 className="text-page-title mb-4">
           What can be checked automatically
         </h1>
-        <p className="max-w-[62ch] text-fg-muted text-lede">
+        <p className="text-fg-muted text-lede max-w-[62ch]">
           Part of this catalog is already enforced by a lint rule, so it belongs
           in CI rather than in a review. The rest is multi-line behaviour spread
           over a file, which no linter can match and a person or an agent has to
@@ -59,10 +59,10 @@ export default function ChecksPage() {
       </header>
 
       <section className="hairline pt-8">
-        <h2 className="mb-2 text-section">
+        <h2 className="text-section mb-2">
           {automated.length} rules a linter already finds
         </h2>
-        <p className="mb-5 max-w-[62ch] text-compact text-fg-muted">
+        <p className="text-compact text-fg-muted mb-5 max-w-[62ch]">
           Turn these on and stop reviewing them by hand. This catalog names the
           rule rather than reimplementing the check, the same way it points at
           guides rather than copying them.
@@ -75,11 +75,11 @@ export default function ChecksPage() {
                 <Link href={`/rules/${rule.id}`} className="text-compact">
                   {rule.title}
                 </Link>
-                <code className="font-mono text-fg-faint text-metadata">
+                <code className="text-fg-faint text-metadata font-mono">
                   {rule.native}
                 </code>
               </div>
-              <p className="mt-1 text-metadata">
+              <p className="text-metadata mt-1">
                 <a href={lint?.url ?? "#"} target="_blank" rel="noreferrer">
                   <code className="font-mono">{lint?.name}</code>
                 </a>
@@ -89,15 +89,15 @@ export default function ChecksPage() {
         </ul>
 
         <div className="mt-6">
-          <p className="mb-2 max-w-[62ch] text-compact text-fg-muted">
+          <p className="text-compact text-fg-muted mb-2 max-w-[62ch]">
             All of them at once, in an eslint config:
           </p>
-          <pre className="w-fit overflow-x-auto rounded-md border border-border bg-bg-subtle px-4 py-3 font-mono text-metadata">
+          <pre className="border-border bg-bg-subtle text-metadata w-fit overflow-x-auto rounded-md border px-4 py-3 font-mono">
             <code>
               {eslintConfig(automated.map((e) => e.lint?.name ?? ""))}
             </code>
           </pre>
-          <p className="mt-3 max-w-[62ch] text-fg-faint text-metadata">
+          <p className="text-fg-faint text-metadata mt-3 max-w-[62ch]">
             Rule names checked against{" "}
             {LINT_SOURCES.map((s) => `${s.package} ${s.version}`).join(", ")},
             captured {LINT_RULES_FETCHED_ON}. A rule renamed upstream fails this
@@ -107,10 +107,10 @@ export default function ChecksPage() {
       </section>
 
       <section className="hairline pt-8">
-        <h2 className="mb-2 text-section">
+        <h2 className="text-section mb-2">
           {shapeCount} shapes that need a person or a model
         </h2>
-        <p className="mb-5 max-w-[62ch] text-compact text-fg-muted">
+        <p className="text-compact text-fg-muted mb-5 max-w-[62ch]">
           No package is installed for any of these, so nothing matches in a
           package.json either. They are stateful and spread over a file, which
           is why no lint rule covers them. An agent reading the code can, which
@@ -124,7 +124,7 @@ export default function ChecksPage() {
                 <Link href={`/rules/${rule.id}`} className="text-compact">
                   {rule.title}
                 </Link>
-                <code className="font-mono text-fg-faint text-metadata">
+                <code className="text-fg-faint text-metadata font-mono">
                   {rule.native}
                 </code>
               </div>
@@ -141,12 +141,12 @@ export default function ChecksPage() {
       </section>
 
       <section className="hairline pt-8">
-        <h2 className="mb-2 text-section">Not this tool's job</h2>
-        <p className="mb-5 max-w-[62ch] text-compact text-fg-muted">
+        <h2 className="text-section mb-2">Not this tool's job</h2>
+        <p className="text-compact text-fg-muted mb-5 max-w-[62ch]">
           Three questions near this one, each better answered somewhere else.
           Reimplementing them here would be worse than pointing at them.
         </p>
-        <dl className="max-w-[66ch] space-y-4 text-compact">
+        <dl className="text-compact max-w-[66ch] space-y-4">
           <Elsewhere
             name="knip"
             href="https://knip.dev"
@@ -196,7 +196,7 @@ function Elsewhere({
         <a href={href} target="_blank" rel="noreferrer">
           {name}
         </a>
-        <span className="ml-2 text-fg-faint text-metadata">{question}</span>
+        <span className="text-fg-faint text-metadata ml-2">{question}</span>
       </dt>
       <dd className="text-fg-muted">{children}</dd>
     </div>

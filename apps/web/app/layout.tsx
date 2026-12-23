@@ -95,11 +95,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="min-h-dvh">
-        <header className="sticky top-0 z-40 border-border border-b bg-bg/85 backdrop-blur-sm">
+        <header className="border-border bg-bg/85 sticky top-0 z-40 border-b backdrop-blur-sm">
           <nav className="mx-auto flex max-w-[var(--shell-max)] items-center justify-between gap-3 px-4 py-3.5 sm:gap-6 sm:px-6">
             <Link
               href="/"
-              className="plain flex shrink-0 items-center gap-2 whitespace-nowrap font-medium font-mono text-[0.9375rem] tracking-tight no-underline"
+              className="plain flex shrink-0 items-center gap-2 font-mono text-[0.9375rem] font-medium tracking-tight whitespace-nowrap no-underline"
             >
               <Mark size={18} className="text-accent" />
               youmightnotneed
@@ -108,11 +108,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {/* Hidden below sm, where the icon link in the nav takes over. */}
             <SearchField variant="header" />
 
-            <ul className="flex items-center gap-1 text-metadata sm:gap-5">
+            <ul className="text-metadata flex items-center gap-1 sm:gap-5">
               <li className="sm:hidden">
                 <Link
                   href="/search"
-                  className="plain flex items-center gap-1.5 whitespace-nowrap p-1.5 text-fg-muted no-underline hover:text-fg"
+                  className="plain text-fg-muted hover:text-fg flex items-center gap-1.5 p-1.5 whitespace-nowrap no-underline"
                 >
                   <SearchIcon />
                   <span className="sr-only">Search</span>
@@ -122,7 +122,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="plain flex items-center gap-1.5 whitespace-nowrap p-1.5 text-fg-muted no-underline hover:text-fg sm:p-0"
+                    className="plain text-fg-muted hover:text-fg flex items-center gap-1.5 p-1.5 whitespace-nowrap no-underline sm:p-0"
                   >
                     <item.icon />
                     <span className="sr-only sm:not-sr-only">{item.label}</span>
@@ -132,7 +132,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <li>
                 <a
                   href={site.repo}
-                  className="plain flex items-center gap-1.5 whitespace-nowrap p-1.5 text-fg-muted no-underline hover:text-fg sm:p-0"
+                  className="plain text-fg-muted hover:text-fg flex items-center gap-1.5 p-1.5 whitespace-nowrap no-underline sm:p-0"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -152,7 +152,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
 
         <footer className="mx-auto max-w-[var(--shell-max)] px-6 pt-10 pb-16">
-          <div className="hairline space-y-2 pt-6 text-fg-faint text-metadata">
+          <div className="hairline text-fg-faint text-metadata space-y-2 pt-6">
             <p>
               Support data comes from{" "}
               <a

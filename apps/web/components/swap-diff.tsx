@@ -79,8 +79,8 @@ export function SwapDiff({ rows = 6 }: { rows?: number }) {
   const total = swaps.reduce((sum, swap) => sum + swap.bytes, 0);
 
   return (
-    <figure className="swap-diff overflow-hidden rounded-lg border border-border bg-bg-subtle font-mono text-compact">
-      <figcaption className="flex items-baseline justify-between border-border border-b px-4 py-2 text-fg-faint text-metadata">
+    <figure className="swap-diff border-border bg-bg-subtle text-compact overflow-hidden rounded-lg border font-mono">
+      <figcaption className="border-border text-fg-faint text-metadata flex items-baseline justify-between border-b px-4 py-2">
         <span>package.json</span>
         {/*
           "up to", because having a package installed is not proof of how it

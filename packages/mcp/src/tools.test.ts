@@ -16,7 +16,7 @@ describe("analyzeDependencies", () => {
     expect(result.findings).toHaveLength(1);
     expect(result.findings[0]?.rule.id).toBe("css-masonry");
     expect(result.summary.findingCount).toBe(1);
-    expect(result.provenance.baselineOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(result.provenance.baselineOn).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
     expect(result.provenance.webFeaturesVersion).toBeTruthy();
     expect(result.provenance.sizesOn).toBeTruthy();
   });
@@ -42,7 +42,7 @@ describe("analyzeDependencies", () => {
       dependencies: { axios: "^1.6.0" },
     });
 
-    expect(result.findings[0]?.since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(result.findings[0]?.since).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
   });
 
   it("reports a null crossing date rather than omitting the field", () => {
@@ -105,12 +105,12 @@ describe("tools.ts stays pure", () => {
   // (not tools.ts) stays the only place doing filesystem or process work.
   it("imports nothing impure", () => {
     const source = readFileSync(join(srcDir, "tools.ts"), "utf8");
-    expect(source).not.toMatch(/from\s+["']node:/);
-    expect(source).not.toMatch(/require\(/);
-    expect(source).not.toMatch(/\bfetch\(/);
-    expect(source).not.toMatch(/\bprocess\./);
-    expect(source).not.toMatch(/\bDate\.now\(/);
-    expect(source).not.toMatch(/new Date\(/);
+    expect(source).not.toMatch(/from\s+["']node:/u);
+    expect(source).not.toMatch(/require\(/u);
+    expect(source).not.toMatch(/\bfetch\(/u);
+    expect(source).not.toMatch(/\bprocess\./u);
+    expect(source).not.toMatch(/\bDate\.now\(/u);
+    expect(source).not.toMatch(/new Date\(/u);
   });
 });
 
@@ -119,7 +119,7 @@ describe("guide hand-off", () => {
     const result = getRule({ id: "carousel-scroll-markers" });
     if (!result.found) throw new Error("expected the carousel rule");
     expect(result.guides.length).toBeGreaterThan(0);
-    expect(result.guides[0]?.url).toMatch(/^https:\/\//);
+    expect(result.guides[0]?.url).toMatch(/^https:\/\//u);
     expect(result.guides[0]?.command).toContain("modern-web-guidance");
   });
 

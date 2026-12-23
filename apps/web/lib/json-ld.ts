@@ -5,5 +5,5 @@
  * back as the original character, so the data is unchanged.
  */
 export function serializeJsonLd(data: Record<string, unknown>): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return JSON.stringify(data).replace(/</gu, "\\u003c");
 }

@@ -34,7 +34,7 @@ export function FindingCard({ finding }: { finding: Finding }) {
         </h3>
         <div className="finding-meta mt-1.5 flex items-center gap-3">
           <BaselineBadge status={baseline.status} short={true} />
-          <span className="font-mono text-fg-faint text-metadata">
+          <span className="text-fg-faint text-metadata font-mono">
             {replaceableBytes === null
               ? "size unknown"
               : formatBytes(replaceableBytes)}
@@ -42,11 +42,11 @@ export function FindingCard({ finding }: { finding: Finding }) {
         </div>
       </div>
 
-      <p className="mb-3 max-w-[62ch] text-fg-muted">
+      <p className="text-fg-muted mb-3 max-w-[62ch]">
         {formatConditional(names, rule.agent.when, rule.native)}
       </p>
 
-      <dl className="mb-3 space-y-1 text-compact">
+      <dl className="text-compact mb-3 space-y-1">
         <div className="flex flex-wrap gap-x-2">
           <dt className="text-fg-faint">You have</dt>
           <dd className="font-mono">{formatList(names)}</dd>
@@ -64,7 +64,7 @@ export function FindingCard({ finding }: { finding: Finding }) {
           Keep {names.length === 1 ? "it" : "them"} if any of these apply
           <span className="text-fg-faint"> ({rule.agent.unless.length})</span>
         </summary>
-        <ul className="mt-3 max-w-[68ch] space-y-2 border-border border-l pl-4 text-compact text-fg-muted">
+        <ul className="border-border text-compact text-fg-muted mt-3 max-w-[68ch] space-y-2 border-l pl-4">
           {rule.agent.unless.map((condition) => (
             <li key={condition}>{condition}</li>
           ))}
