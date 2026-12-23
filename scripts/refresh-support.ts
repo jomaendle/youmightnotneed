@@ -37,7 +37,7 @@ const outFile = join(
 );
 
 /** `{{safari:api.Crypto.randomUUID}}` or `{{chrome:content-visibility}}`. */
-export const CLAIM_TOKEN = /\{\{([a-z_]+):([A-Za-z0-9_.-]+)\}\}/g;
+export const CLAIM_TOKEN = /\{\{([a-z_]+):([A-Za-z0-9_.-]+)\}\}/gu;
 
 interface WebFeature {
   status?: { support?: Record<string, string> };
@@ -91,7 +91,7 @@ function bcdNode(path: string): BcdNode | undefined {
 }
 
 /** A definite release number. Rejects "preview", "≤18" and the like. */
-const RELEASE_VERSION = /^\d+(?:\.\d+)*$/;
+const RELEASE_VERSION = /^\d+(?:\.\d+)*$/u;
 
 /**
  * The first version a browser shipped something in, unqualified.

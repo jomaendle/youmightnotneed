@@ -83,7 +83,7 @@ describe("demo scripts", () => {
 function idsQueriedBy(html: string): string[] {
   const found = [
     ...[...html.matchAll(/getElementById\("([^"]+)"\)/g)].map((m) => m[1]),
-    ...[...html.matchAll(/querySelector(?:All)?\("#([\w-]+)"\)/g)].map(
+    ...[...html.matchAll(/querySelector(?:All)?\("#([\w-]+)"\)/gu)].map(
       (m) => m[1],
     ),
   ];
@@ -91,7 +91,7 @@ function idsQueriedBy(html: string): string[] {
 }
 
 function classesQueriedBy(html: string): string[] {
-  return [...html.matchAll(/querySelector(?:All)?\("\.([\w-]+)"\)/g)]
+  return [...html.matchAll(/querySelector(?:All)?\("\.([\w-]+)"\)/gu)]
     .map((m) => m[1])
     .filter((value): value is string => value !== undefined);
 }

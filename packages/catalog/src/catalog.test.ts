@@ -174,7 +174,7 @@ describe("honesty rules", () => {
   )("%s is limited, so it flags support in its unless list", (_id, rule) => {
     const joined = rule.agent.unless.join(" ").toLowerCase();
     expect(joined).toMatch(
-      /safari|firefox|chromium|chrome|limited availability|support|@supports|fallback/,
+      /safari|firefox|chromium|chrome|limited availability|support|@supports|fallback/u,
     );
   });
 
@@ -182,7 +182,7 @@ describe("honesty rules", () => {
     "%s has an explainer of a few real sentences",
     (_id, rule) => {
       const sentences = rule.human.explainer
-        .split(/[.!?]\s/)
+        .split(/[.!?]\s/u)
         .filter((s) => s.trim().length > 0);
       expect(sentences.length).toBeGreaterThanOrEqual(2);
       expect(rule.human.explainer.length).toBeGreaterThan(120);
@@ -204,7 +204,7 @@ describe("honesty rules", () => {
       .filter((r) => r.human.demoUrl)
       .map((r) => [r.id, r.human.demoUrl] as const),
   )("%s links its demo over https", (_id, url) => {
-    expect(url).toMatch(/^https:\/\//);
+    expect(url).toMatch(/^https:\/\//u);
   });
 });
 
@@ -293,7 +293,7 @@ describe("detect stays pure", () => {
     const source = readFileSync(join(srcDir, file), "utf8");
     return importsOf(source)
       .filter((specifier) => specifier.startsWith("."))
-      .map((specifier) => join(dirname(file), specifier).replace(/^\.\//, ""));
+      .map((specifier) => join(dirname(file), specifier).replace(/^\.\//u, ""));
   }
 
   /** Everything detect() pulls in, transitively, from the package sources. */
@@ -387,14 +387,14 @@ describe("detect stays pure", () => {
     const code = codeOnly(source);
     // A dynamic import can name anything at runtime, so it is banned outright
     // rather than allowlisted.
-    expect(code, file).not.toMatch(/\bimport\s*\(/);
-    expect(code, file).not.toMatch(/\brequire\(/);
-    expect(code, file).not.toMatch(/\bfetch\s*\(/);
-    expect(code, file).not.toMatch(/\bprocess\s*[.[]/);
-    expect(code, file).not.toMatch(/\bDate\.now\s*\(/);
-    expect(code, file).not.toMatch(/new\s+Date\s*\(/);
-    expect(code, file).not.toMatch(/\bperformance\.now\s*\(/);
-    expect(code, file).not.toMatch(/\bglobalThis\b/);
+    expect(code, file).not.toMatch(/\bimport\s*\(/u);
+    expect(code, file).not.toMatch(/\brequire\(/u);
+    expect(code, file).not.toMatch(/\bfetch\s*\(/u);
+    expect(code, file).not.toMatch(/\bprocess\s*[.[]/u);
+    expect(code, file).not.toMatch(/\bDate\.now\s*\(/u);
+    expect(code, file).not.toMatch(/new\s+Date\s*\(/u);
+    expect(code, file).not.toMatch(/\bperformance\.now\s*\(/u);
+    expect(code, file).not.toMatch(/\bglobalThis\b/u);
   });
 });
 
@@ -421,7 +421,7 @@ describe("lint rule references", () => {
     "%s resolves its lint rule to an https URL",
     (_id, rule) => {
       const lint = resolveRuleLint(rule);
-      expect(lint?.url).toMatch(/^https:\/\//);
+      expect(lint?.url).toMatch(/^https:\/\//u);
       expect(lint?.package).not.toBeNull();
     },
   );
@@ -490,7 +490,7 @@ describe("guide references", () => {
     "%s resolves every guide to an https URL",
     (_id, rule) => {
       for (const guide of resolveGuides(rule)) {
-        expect(guide.url).toMatch(/^https:\/\//);
+        expect(guide.url).toMatch(/^https:\/\//u);
         expect(guide.category).not.toBe("");
       }
     },
@@ -536,7 +536,7 @@ describe("browser versions are never written by hand", () => {
   );
 
   /** A bare four-digit year is a date, not a version. Anything else is one. */
-  const YEAR = /^(?:19|20)\d{2}$/;
+  const YEAR = /^(?:19|20)\d{2}$/u;
 
   const ruleFiles = readdirSync(join(srcDir, "rules")).filter(
     (file) => file.endsWith(".ts") && file !== "index.ts",
@@ -552,12 +552,12 @@ describe("browser versions are never written by hand", () => {
       const source = readFileSync(join(srcDir, "rules", file), "utf8");
       // Tokens out first: what remains is anything typed by hand.
       const handWritten = source.replace(
-        /\{\{[a-z_]+:[A-Za-z0-9_.-]+\}\}/g,
+        /\{\{[a-z_]+:[A-Za-z0-9_.-]+\}\}/gu,
         "",
       );
       const offenders: string[] = [];
       for (const [sentence] of handWritten.matchAll(BROWSER_SENTENCE)) {
-        for (const [number] of sentence.matchAll(/\b\d+(?:\.\d+)*\b/g)) {
+        for (const [number] of sentence.matchAll(/\b\d+(?:\.\d+)*\b/gu)) {
           if (!number.includes(".") && YEAR.test(number)) continue;
           offenders.push(`${number} in "${sentence.trim().slice(0, 80)}"`);
         }

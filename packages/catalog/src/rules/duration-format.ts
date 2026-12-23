@@ -25,7 +25,7 @@ new Intl.DurationFormat("de", { style: "narrow" }).format({
   agent: {
     when: 'rendering a length of time as text, such as "1 hour, 30 minutes"',
     unless: [
-      "You pass milliseconds and expect the library to split them into units. Intl.DurationFormat formats a duration object you have already broken down, so the arithmetic stays yours until Temporal.Duration is available.",
+      'You pass milliseconds and expect the library to split them into units. Intl.DurationFormat formats the units you give it, so 5400000 milliseconds prints as 5,400,000 milliseconds. Temporal.Duration does the split with round({ largestUnit: "hours" }), from Chrome {{chrome:temporal}}, Firefox {{firefox:temporal}} and Safari {{safari:temporal}}. Below those the arithmetic stays yours.',
       "You need the exact output shape of the current library. humanize-duration and pretty-ms have their own conventions for rounding, unit selection and separators, and changing them is a visible change to every screen.",
       "Your support target predates Intl.DurationFormat becoming Baseline newly available, in which case the library is the fallback.",
       "You need a compact form the standard does not model, such as a stopwatch reading of 01:30:05, which is padding and string joining rather than locale formatting.",
@@ -39,5 +39,4 @@ new Intl.DurationFormat("de", { style: "narrow" }).format({
       "already-split hours, minutes and seconds joined with hardcoded unit labels and plural rules",
     ],
   },
-  guides: ["format-human-readable-durations"],
 };

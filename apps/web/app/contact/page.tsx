@@ -16,7 +16,7 @@ export default function ContactPage() {
   return (
     <div className="max-w-[62ch] space-y-8">
       <header>
-        <h1 className="mb-4 text-page-title">Contact</h1>
+        <h1 className="text-page-title mb-4">Contact</h1>
         <p className="text-fg-muted text-lede">
           Everything goes through GitHub issues, so the answer is public and the
           next person with the same question can find it.

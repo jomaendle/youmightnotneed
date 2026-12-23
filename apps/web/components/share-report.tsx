@@ -61,7 +61,7 @@ export function ShareReport({ title }: { title: string }) {
       <button
         type="button"
         onClick={share}
-        className="cursor-pointer rounded-md border border-border bg-bg-subtle px-3 py-1.5 text-compact transition-colors hover:border-fg-faint"
+        className="border-border bg-bg-subtle text-compact hover:border-fg-faint cursor-pointer rounded-md border px-3 py-1.5 transition-colors"
       >
         Share this report
       </button>

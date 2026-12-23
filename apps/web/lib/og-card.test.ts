@@ -55,7 +55,7 @@ describe("rule share cards", () => {
 
     const { packages } = ruleCardText(carousel);
     expect(packages).toContain(carousel.replaces[0] as string);
-    expect(packages).toMatch(/ and \d+ more$/);
+    expect(packages).toMatch(/ and \d+ more$/u);
   });
 
   it("lists a short package list in full, with no count", () => {
@@ -63,13 +63,13 @@ describe("rule share cards", () => {
       (rule) => rule.replaces.length <= MAX_PACKAGES_SHOWN,
     );
     if (!short) throw new Error("expected a rule with few packages");
-    expect(ruleCardText(short).packages).not.toMatch(/ and \d+ more$/);
+    expect(ruleCardText(short).packages).not.toMatch(/ and \d+ more$/u);
   });
 
   it("hedges the size, or omits it when nothing is measured", () => {
     for (const rule of rules) {
       const { size } = ruleCardText(rule);
-      if (size !== null) expect(size, rule.id).toMatch(/^up to /);
+      if (size !== null) expect(size, rule.id).toMatch(/^up to /u);
     }
   });
 });

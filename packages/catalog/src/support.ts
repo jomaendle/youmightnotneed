@@ -12,7 +12,7 @@ import { supportClaims } from "./generated/support-claims.ts";
  */
 
 /** `{{browser:key}}`, where key is a web-features ID or a BCD path. */
-const CLAIM_TOKEN = /\{\{([a-z_]+):([A-Za-z0-9_.-]+)\}\}/g;
+const CLAIM_TOKEN = /\{\{([a-z_]+):([A-Za-z0-9_.-]+)\}\}/gu;
 
 /**
  * Replaces every token with its version. An unknown token is left visible

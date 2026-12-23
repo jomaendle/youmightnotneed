@@ -25,7 +25,7 @@ const DISCLAIMS =
 
 /** Words long enough to carry meaning, so "the" and "with" do not score. */
 function contentWords(text: string): Set<string> {
-  return new Set(text.toLowerCase().match(/[a-z]{5,}/g) ?? []);
+  return new Set(text.toLowerCase().match(/[a-z]{5,}/gu) ?? []);
 }
 
 function overlap(a: string, b: string): string[] {

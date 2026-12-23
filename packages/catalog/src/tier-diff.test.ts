@@ -81,8 +81,8 @@ describe("diffTiers", () => {
     expect(changes[0]).not.toHaveProperty("to");
   });
 
-  // web-features publishes some features with no status at all, masonry
-  // among them. refresh-baseline writes those into the snapshot as `false`,
+  // web-features publishes some features with no status at all, as
+  // masonry once was. refresh-baseline writes those into the snapshot as `false`,
   // so reading them as anything else here makes the two disagree by
   // construction and every report opens with a regression that never
   // happened.

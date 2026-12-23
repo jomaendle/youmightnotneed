@@ -24,7 +24,7 @@ export type BaselineStatus = z.infer<typeof baselineStatusSchema>;
 
 const isoDate = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "expected an ISO date, YYYY-MM-DD")
+  .regex(/^\d{4}-\d{2}-\d{2}$/u, "expected an ISO date, YYYY-MM-DD")
   // Shape alone is not enough: "2026-99-99" matches the regex, and
   // check-freshness then computes NaN days of age, which is never greater
   // than the limit. A typo would make a hand-verified claim immortal.
@@ -56,13 +56,13 @@ const isoDate = z
 
 const slug = z
   .string()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "expected a lowercase kebab-case slug");
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u, "expected a lowercase kebab-case slug");
 
 /** npm package names: optionally scoped, lowercase, no URL-unsafe characters. */
 const packageName = z
   .string()
   .regex(
-    /^(?:@[a-z0-9][a-z0-9-._]*\/)?[a-z0-9][a-z0-9-._]*$/,
+    /^(?:@[a-z0-9][a-z0-9-._]*\/)?[a-z0-9][a-z0-9-._]*$/u,
     "expected a lowercase npm package name",
   );
 
@@ -109,7 +109,7 @@ export const ruleSchema = z
         z
           .string()
           .regex(
-            /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+            /^[a-z0-9]+(?:-[a-z0-9]+)*$/u,
             "expected a lowercase web-features ID",
           ),
       )
@@ -190,7 +190,7 @@ export const ruleSchema = z
     lintRule: z
       .string()
       .regex(
-        /^[a-z0-9-]+\/[a-z0-9-]+$/,
+        /^[a-z0-9-]+\/[a-z0-9-]+$/u,
         "expected a lint rule as <prefix>/<name>",
       )
       .optional(),

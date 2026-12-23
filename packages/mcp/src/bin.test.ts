@@ -57,8 +57,7 @@ interface CallThroughResult {
  */
 
 type ParsedLine =
-  | { ok: true; message: JsonRpcResponse }
-  | { ok: false; error: Error };
+  { ok: true; message: JsonRpcResponse } | { ok: false; error: Error };
 
 /**
  * Pulls every complete (newline-terminated) line out of `buffer`, leaving
@@ -93,9 +92,7 @@ function parseJsonRpcLine(line: string): ParsedLine {
 }
 
 type LineResult =
-  | { kind: "continue" }
-  | { kind: "error"; error: Error }
-  | { kind: "done" };
+  { kind: "continue" } | { kind: "error"; error: Error } | { kind: "done" };
 
 /**
  * Parses one line and, if it is a valid JSON-RPC message with an id,

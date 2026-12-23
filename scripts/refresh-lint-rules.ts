@@ -51,7 +51,7 @@ const SOURCES = [
     prefix: "unicorn",
     pkg: "eslint-plugin-unicorn",
     /** Rules are published one file per rule at rules/<name>.js. */
-    path: /^package\/rules\/([a-z0-9-]+)\.js$/,
+    path: /^package\/rules\/([a-z0-9-]+)\.js$/u,
     docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/{rule}.md",
     /** Shared helpers live alongside the rules and are not rules themselves. */
     skip: new Set(["index", "utils", "shared"]),

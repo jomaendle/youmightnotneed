@@ -46,14 +46,14 @@ export function ScanForm({ examplePayload }: { examplePayload: string }) {
         value={value}
         onChange={(event) => setValue(event.target.value)}
         placeholder={EXAMPLE_PACKAGE_JSON}
-        className="paste-area w-full rounded-lg border border-border bg-bg-subtle px-4 py-3.5 font-mono text-compact outline-none placeholder:text-fg-faint/55 focus-visible:border-fg-faint"
+        className="paste-area border-border bg-bg-subtle text-compact placeholder:text-fg-faint/55 focus-visible:border-fg-faint w-full rounded-lg border px-4 py-3.5 font-mono outline-none"
       />
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="submit"
           disabled={pending}
-          className="cursor-pointer rounded-md bg-fg px-4 py-2 font-medium text-bg text-compact transition-opacity hover:opacity-90 disabled:opacity-55"
+          className="bg-fg text-bg text-compact cursor-pointer rounded-md px-4 py-2 font-medium transition-opacity hover:opacity-90 disabled:opacity-55"
         >
           {pending ? "Checking" : "Check dependencies"}
         </button>
@@ -64,7 +64,7 @@ export function ScanForm({ examplePayload }: { examplePayload: string }) {
           // A UrlObject, because typed routes reject a query string spliced
           // into the path.
           href={{ pathname: "/report", query: { d: examplePayload } }}
-          className="plain text-fg-faint text-metadata no-underline hover:text-fg hover:underline"
+          className="plain text-fg-faint text-metadata hover:text-fg no-underline hover:underline"
         >
           See an example
         </Link>
@@ -73,7 +73,7 @@ export function ScanForm({ examplePayload }: { examplePayload: string }) {
       {state.error === undefined ? null : (
         <p
           role="alert"
-          className="tier-limited text-[color:var(--tier)] text-metadata"
+          className="tier-limited text-metadata text-[color:var(--tier)]"
         >
           {state.error}
         </p>

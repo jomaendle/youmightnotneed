@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-[62ch] space-y-8">
       <header>
-        <h1 className="mb-4 text-page-title">Privacy</h1>
+        <h1 className="text-page-title mb-4">Privacy</h1>
         <p className="text-fg-muted text-lede">
           There are no accounts and no database. What follows is everything this
           site records.

@@ -70,7 +70,7 @@ describe("renderRuleMarkdown", () => {
   });
 
   it("carries a Baseline tier for every rule", () => {
-    const tiers = /Baseline (widely available|newly available|limited)/;
+    const tiers = /Baseline (widely available|newly available|limited)/u;
     for (const rule of rules) {
       expect(renderRuleMarkdown(rule), rule.id).toMatch(tiers);
     }
@@ -201,7 +201,7 @@ describe("renderUseCaseTable", () => {
     // one today, and the schema does not forbid it.
     for (const rule of rules) {
       for (const field of [rule.title, rule.native, rule.agent.when]) {
-        expect(field, `${rule.id}: ${field}`).not.toMatch(/[|\n]/);
+        expect(field, `${rule.id}: ${field}`).not.toMatch(/[|\n]/u);
       }
     }
   });

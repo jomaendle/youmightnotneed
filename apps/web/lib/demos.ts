@@ -942,12 +942,12 @@ details p { margin: 0.5rem 0 0; color: var(--c-fg-muted); font-size: 0.875rem; }
 </div>
 `,
       `
-.masonry { display:grid; grid-template-columns:repeat(2, 100px); grid-template-rows:masonry; gap:0.625rem; }
+.masonry { display:grid-lanes; grid-template-columns:repeat(2, 100px); gap:0.625rem; }
 .item { border-radius:0.375rem; }
-/* Masonry has near-zero browser support today, so without this fallback
+/* Only Safari ships grid lanes today, so without this fallback
    the live example renders as a plain grid with dead space under the
    shorter item in each row, which reads as a bug rather than a demo. */
-@supports not (grid-template-rows: masonry) {
+@supports not (display: grid-lanes) {
   .masonry { display:block; columns:100px 2; column-gap:0.625rem; }
   .item { break-inside:avoid; margin-bottom:0.625rem; }
 }
@@ -2287,7 +2287,7 @@ export const demosNotWorthIt: Record<string, string> = {
   "file-download":
     'allow-downloads might let the frame save a real file, but a button that reports "Saved" whether or not it did is worse than no demo, and the sandbox gives no way to tell.',
   temporal:
-    "Temporal is not in this browser yet unless it is Chromium, so the frame would show a broken demo to most readers and a working one to a few.",
+    "Temporal only just reached every engine, so for now the frame would show a broken demo to anyone a version or two behind.",
   "speculation-rules":
     "Prerendering a second page needs a real site to prerender, and the win is a navigation that never happens in a frame.",
   "cookie-store":

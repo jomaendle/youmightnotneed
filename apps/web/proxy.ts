@@ -86,7 +86,7 @@ export function proxy(request: NextRequest) {
 }
 
 // Next redirects /about/ to /about while trailingSlash is unset.
-const TRAILING_SLASHES = /\/+$/;
+const TRAILING_SLASHES = /\/+$/u;
 
 /**
  * Paths that are not `/rules/<id>` reach here: the pages, `/rules` itself,

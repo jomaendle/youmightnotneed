@@ -87,12 +87,12 @@ describe("the version guard covers the phrasings that evaded it", () => {
     `[^.!?\\n]*\\b(?:${BROWSERS})\\b[^.!?\\n]*`,
     "g",
   );
-  const YEAR = /^(?:19|20)\d{2}$/;
+  const YEAR = /^(?:19|20)\d{2}$/u;
 
   function versionsIn(text: string): string[] {
     const found: string[] = [];
     for (const [sentence] of text.matchAll(BROWSER_SENTENCE)) {
-      for (const [number] of sentence.matchAll(/\b\d+(?:\.\d+)*\b/g)) {
+      for (const [number] of sentence.matchAll(/\b\d+(?:\.\d+)*\b/gu)) {
         if (!number.includes(".") && YEAR.test(number)) continue;
         found.push(number);
       }

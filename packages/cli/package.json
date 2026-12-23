@@ -42,8 +42,9 @@
     "node": ">=22.18.0"
   },
   "devDependencies": {
-    "vitest": "^4.1.11",
-    "@types/node": "^24.13.3",
-    "@vitest/coverage-v8": "^4.1.11"
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

@@ -22,7 +22,7 @@ export const popover: Rule = {
   native: "The Popover API with CSS anchor positioning",
   human: {
     explainer:
-      "Two separate problems used to need a library. Putting an element in the top layer so it escapes overflow and z-index, and keeping it pinned to its trigger. The popover attribute solves the first, including light dismiss, Escape to close and focus handling, with no JavaScript at all. CSS anchor positioning solves the second, including position-try fallbacks that flip the popover when it would overflow the viewport. Anchor positioning is the part to check before you commit, because it has not reached Baseline yet.",
+      "Two separate problems used to need a library. Putting an element in the top layer so it escapes overflow and z-index, and keeping it pinned to its trigger. The popover attribute solves the first, including light dismiss, Escape to close and focus handling, with no JavaScript at all. CSS anchor positioning solves the second, including position-try fallbacks that flip the popover when it would overflow the viewport. Anchor positioning is the newer of the two, so it is the part to check against your support target.",
     snippet: `<button popovertarget="menu" id="trigger">Open</button>
 <div popover id="menu">Anchored content</div>
 
@@ -48,11 +48,11 @@ export const popover: Rule = {
   agent: {
     when: "building a tooltip, dropdown menu or popover anchored to a trigger",
     unless: [
-      "You need Baseline-level support for the positioning. Anchor positioning is in all three engines now, but only from Chrome {{chrome:css.properties.anchor-name}}, Safari {{safari:css.properties.anchor-name}} and Firefox {{firefox:css.properties.anchor-name}}, so anything older needs a JavaScript fallback or a static position.",
+      "Your support target reaches below Chrome {{chrome:css.properties.position-try-fallbacks}}, Safari {{safari:css.properties.position-try-fallbacks}} or Firefox {{firefox:css.properties.position-try-fallbacks}}, the first versions with both anchor-name and position-try-fallbacks. Anything older needs a JavaScript fallback or a static position. The support table lists later versions because it counts every part of anchor positioning, including parts this rule does not use.",
       "You need collision handling beyond position-try-fallbacks, such as shifting along an axis to stay in view rather than flipping.",
       "You need an arrow that tracks the trigger across a flip.",
       "A popover must stay open while a second one opens, or nest inside another. Auto popovers close their ancestors.",
-      "You need hover-with-intent timing, which the platform does not cover.",
+      "You need hover-with-intent timing. The interestfor attribute covers it, but so far only Chromium ships it, from Chrome {{chrome:html.elements.button.interestfor}}.",
     ],
     snippet: `<button popovertarget="p" id="t">Open</button>
 <div popover id="p">Content</div>
@@ -71,9 +71,5 @@ export const popover: Rule = {
       "flip logic comparing a panel's rect against the viewport and moving it to the other side of its trigger",
     ],
   },
-  guides: [
-    "position-aware-tooltips",
-    "interest-triggered-tooltips",
-    "resilient-context-menus-and-nested-dropdowns",
-  ],
+  guides: ["position-aware-tooltips", "tooltip", "viewport-aware-dropdowns"],
 };

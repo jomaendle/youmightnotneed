@@ -8,7 +8,7 @@ export const randomUuid: Rule = {
   featureIds: [],
   manualBaseline: {
     status: "widely",
-    verifiedOn: "2026-09-06",
+    verifiedOn: "2026-12-23",
     note: "web-features has no ID for crypto.randomUUID() on its own. The nearest is 'web-cryptography', which spans the whole Web Crypto API and reports Safari {{safari:web-cryptography}}, where randomUUID needs Safari {{safari:api.Crypto.randomUUID}}, Chrome {{chrome:api.Crypto.randomUUID}} and Firefox {{firefox:api.Crypto.randomUUID}}. Deriving from that ID would publish a support table this rule cannot honour. The tier is widely available on the method's own dates: Safari {{safari:api.Crypto.randomUUID}} shipped in March 2022.",
   },
   native: "crypto.randomUUID()",

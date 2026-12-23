@@ -14,7 +14,7 @@ export const eventTarget: Rule = {
   featureIds: [],
   manualBaseline: {
     status: "widely",
-    verifiedOn: "2026-09-06",
+    verifiedOn: "2026-12-23",
     note: "web-features tracks addEventListener and CustomEvent under 'events', which reports Safari {{safari:events}} because the event model itself is that old. What this rule needs is newer: constructing a bare EventTarget is Safari {{safari:api.EventTarget.EventTarget}}, and the AbortSignal option on addEventListener is Safari {{safari:api.EventTarget.addEventListener.options_parameter.options_signal_parameter}}. Deriving from 'events' would publish a floor a decade below what the snippet requires. Widely available on the newer of those dates, Safari {{safari:api.EventTarget.addEventListener.options_parameter.options_signal_parameter}} in September 2021.",
   },
   native: "EventTarget with CustomEvent",

@@ -53,7 +53,7 @@ export const select: Rule = {
     unless: [
       "You need typeahead filtering, multi-select with tags, or options loaded asynchronously from a search. Those make it a combobox, and a select is the wrong element regardless of styling.",
       "You need creatable options, where the user can add a value that is not in the list.",
-      "You need anything beyond Chromium today. Customizable select is limited availability. It degrades to a normal select, which is a safe fallback, but the design will not match.",
+      "You need the design to match in Firefox, which has not shipped customizable select, or below Chrome {{chrome:customizable-select}} or Safari {{safari:customizable-select}}. It degrades to a normal select, which is a safe fallback, but the design will not match.",
       "You need grouped options with sticky group headers while scrolling.",
     ],
     snippet: `<select>

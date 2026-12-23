@@ -20,6 +20,19 @@ import {
 import { rules } from "./rules/index.ts";
 import type { Rule } from "./schema.ts";
 
+/**
+ * Some feature the committed snapshot has at this tier. Naming one by hand
+ * breaks the monthly refresh the day upstream promotes it, which
+ * anchor-positioning did twice.
+ */
+function featureIdAt(status: BaselineInfo["status"]): string {
+  const id = rules
+    .flatMap((rule) => rule.featureIds)
+    .find((featureId) => resolveFeature(featureId).status === status);
+  if (id === undefined) throw new Error(`no rule uses a ${status} feature`);
+  return id;
+}
+
 function ruleWith(overrides: Partial<Rule>): Rule {
   return {
     id: "fixture",
@@ -53,7 +66,7 @@ describe("resolveFeature", () => {
   });
 
   it("maps false to limited, with no date", () => {
-    const feature = resolveFeature("anchor-positioning");
+    const feature = resolveFeature(featureIdAt("limited"));
     expect(feature.status).toBe("limited");
     expect(featureSince(feature)).toBeNull();
   });
@@ -68,7 +81,7 @@ describe("resolveFeature", () => {
   });
 
   it("carries a spec link when web-features has one", () => {
-    expect(resolveFeature("dialog").spec).toMatch(/^https:\/\//);
+    expect(resolveFeature("dialog").spec).toMatch(/^https:\/\//u);
   });
 
   it("carries per-browser minimum versions for every tracked browser", () => {
@@ -132,13 +145,14 @@ describe("resolveBaseline", () => {
   });
 
   it("reports the weakest of several features and names it", () => {
-    // Popover is newly available, anchor positioning is not there yet. A
-    // tooltip needs both, so the rule can only be as good as the worse one.
+    // A rule needs every feature it lists, so it can only be as good as the
+    // worse one.
+    const weakest = featureIdAt("limited");
     const info = resolveBaseline(
-      ruleWith({ featureIds: ["popover", "anchor-positioning"] }),
+      ruleWith({ featureIds: [featureIdAt("widely"), weakest] }),
     );
     expect(info.status).toBe("limited");
-    expect(info.limitedBy?.id).toBe("anchor-positioning");
+    expect(info.limitedBy?.id).toBe(weakest);
     expect(info.features).toHaveLength(2);
   });
 
@@ -223,8 +237,8 @@ describe("ranking and labels", () => {
 
 describe("data provenance", () => {
   it("exposes the snapshot date and web-features version", () => {
-    expect(BASELINE_DATA_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(WEB_FEATURES_VERSION).toMatch(/^\d+\.\d+\.\d+/);
+    expect(BASELINE_DATA_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    expect(WEB_FEATURES_VERSION).toMatch(/^\d+\.\d+\.\d+/u);
   });
 });
 
@@ -323,7 +337,7 @@ describe("features web-features publishes no aggregate for", () => {
       // A stand-in, when there is one, names a compat key and carries at
       // least one real version. Otherwise there is nothing to stand in for.
       if (f.partialSupport === null) continue;
-      expect(f.partialSupport.key, f.id).toMatch(/\./);
+      expect(f.partialSupport.key, f.id).toMatch(/\./u);
       expect(
         Object.values(f.partialSupport.support).some((v) => v !== null),
         f.id,
@@ -433,7 +447,7 @@ describe("the real catalog keeps tier and crossing date in step", () => {
       // A derived rule that has crossed must be able to say when. A
       // manualBaseline has no features, so it legitimately cannot.
       if (info.source === "web-features" && info.features.length > 0) {
-        expect(since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(since).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
       }
     },
   );

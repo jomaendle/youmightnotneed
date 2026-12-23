@@ -107,21 +107,21 @@ export default async function RulePage({ params }: PageProps) {
         )}
 
         <section>
-          <p className="max-w-[64ch] text-fg-muted text-lede">
+          <p className="text-fg-muted text-lede max-w-[64ch]">
             {rule.human.explainer}
           </p>
         </section>
 
         <section className="hairline pt-8">
-          <h2 className="mb-2 text-section">When this applies</h2>
-          <p className="max-w-[62ch] text-fg-muted">
+          <h2 className="text-section mb-2">When this applies</h2>
+          <p className="text-fg-muted max-w-[62ch]">
             {rule.agent.when.charAt(0).toUpperCase() + rule.agent.when.slice(1)}
             .
           </p>
         </section>
 
         <section>
-          <h2 className="mb-3 text-section">The native approach</h2>
+          <h2 className="text-section mb-3">The native approach</h2>
           <Snippet code={rule.human.snippet} label={rule.native} />
           {demo === undefined ? null : (
             <div className="mt-4">
@@ -130,7 +130,7 @@ export default async function RulePage({ params }: PageProps) {
           )}
           {rule.human.mdnUrl === undefined &&
           rule.human.demoUrl === undefined ? null : (
-            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-compact">
+            <p className="text-compact mt-3 flex flex-wrap gap-x-4 gap-y-1">
               {rule.human.mdnUrl === undefined ? null : (
                 <a href={rule.human.mdnUrl} target="_blank" rel="noreferrer">
                   MDN reference
@@ -146,14 +146,14 @@ export default async function RulePage({ params }: PageProps) {
         </section>
 
         <section className="hairline pt-8">
-          <h2 className="mb-2 text-section">
+          <h2 className="text-section mb-2">
             When the dependency is still right
           </h2>
-          <p className="mb-4 max-w-[62ch] text-compact text-fg-muted">
+          <p className="text-compact text-fg-muted mb-4 max-w-[62ch]">
             An answer that always says "the platform covers it" is worse than no
             answer. These are the cases where this one does not hold.
           </p>
-          <ul className="max-w-[68ch] space-y-2.5 border-border border-l pl-5">
+          <ul className="border-border max-w-[68ch] space-y-2.5 border-l pl-5">
             {rule.agent.unless.map((condition) => (
               <li key={condition} className="text-fg-muted">
                 {condition}
@@ -189,15 +189,15 @@ function RuleHeader({
     <header>
       <Link
         href="/rules"
-        className="plain text-fg-faint text-metadata no-underline hover:text-fg"
+        className="plain text-fg-faint text-metadata hover:text-fg no-underline"
       >
         Back to the catalog
       </Link>
-      <h1 className="mt-4 mb-3 text-page-title">{rule.title}</h1>
-      <p className="mb-1 text-fg-faint text-metadata">
+      <h1 className="text-page-title mt-4 mb-3">{rule.title}</h1>
+      <p className="text-fg-faint text-metadata mb-1">
         {CATEGORIES_BY_ID[rule.category]?.name}
       </p>
-      <p className="mb-4 font-mono text-accent text-lede">{rule.native}</p>
+      <p className="text-accent text-lede mb-4 font-mono">{rule.native}</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <BaselineBadge status={baseline.status} />
         {baseline.source === "web-features" ? (
@@ -211,7 +211,7 @@ function RuleHeader({
         )}
       </div>
       {baseline.note === null ? null : (
-        <p className="mt-4 max-w-[68ch] border-border border-l-2 pl-4 text-fg-muted text-metadata">
+        <p className="border-border text-fg-muted text-metadata mt-4 max-w-[68ch] border-l-2 pl-4">
           {baseline.note}
         </p>
       )}
@@ -241,7 +241,7 @@ function HeaderSupport({ features }: { features: readonly ResolvedFeature[] }) {
 
   const unpublished = unpublishedSupport(features);
   return (
-    <p className="mt-4 max-w-[62ch] text-fg-muted text-metadata">
+    <p className="text-fg-muted text-metadata mt-4 max-w-[62ch]">
       {unpublished.length === 0
         ? "web-features tracks no browser versions for this feature yet."
         : `web-features publishes no single version for ${listNames(unpublished)}, so there is no one row for this rule. The versions its parts do have are below.`}
@@ -294,13 +294,13 @@ function GuideSource() {
   ];
 
   return (
-    <div className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-metadata">
+    <div className="text-metadata mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
       <span className="text-fg-muted">From</span>
       <a
         href={GUIDE_SOURCE.repo}
         target="_blank"
         rel="noreferrer"
-        className="plain font-medium text-fg no-underline hover:text-accent"
+        className="plain text-fg hover:text-accent font-medium no-underline"
       >
         {GUIDE_SOURCE.owner}
         <span className="text-fg-faint"> / </span>
@@ -333,8 +333,8 @@ function GuideList({ guides }: { guides: readonly ResolvedGuide[] }) {
 
   return (
     <section className="hairline pt-8">
-      <h2 className="mb-2 text-section">Building it</h2>
-      <p className="mb-4 max-w-[62ch] text-compact text-fg-muted">
+      <h2 className="text-section mb-2">Building it</h2>
+      <p className="text-compact text-fg-muted mb-4 max-w-[62ch]">
         This catalog stops at the swap. These guides go through the
         implementation and the fallbacks, and each one reads in the terminal
         through its own command.
@@ -360,9 +360,9 @@ function GuideList({ guides }: { guides: readonly ResolvedGuide[] }) {
  */
 function GuideCard({ guide }: { guide: ResolvedGuide }) {
   return (
-    <div className="group flex h-full flex-col gap-2 rounded-lg border border-border bg-bg-subtle p-4 transition-colors hover:border-border-strong">
+    <div className="group border-border bg-bg-subtle hover:border-border-strong flex h-full flex-col gap-2 rounded-lg border p-4 transition-colors">
       {guide.category === guide.id ? null : (
-        <span className="font-mono text-fg-faint text-metadata uppercase tracking-wider">
+        <span className="text-fg-faint text-metadata font-mono tracking-wider uppercase">
           {guide.category}
         </span>
       )}
@@ -370,14 +370,14 @@ function GuideCard({ guide }: { guide: ResolvedGuide }) {
         href={guide.url ?? undefined}
         target="_blank"
         rel="noreferrer"
-        className="plain text-subsection no-underline transition-colors group-hover:text-accent"
+        className="plain text-subsection group-hover:text-accent no-underline transition-colors"
       >
         {guideTitle(guide.id)}
       </a>
       {/* Wraps rather than scrolling. These commands are longer than a card is
           wide, and a horizontal scrollbar inside a small card hides the end of
           the string behind a gesture most people will not try. */}
-      <code className="mt-auto break-all pt-2 font-mono text-fg-muted text-metadata">
+      <code className="text-fg-muted text-metadata mt-auto pt-2 font-mono break-all">
         {guide.command}
       </code>
     </div>
@@ -397,13 +397,13 @@ function HandRolled({ shapes }: { shapes: readonly string[] }) {
 
   return (
     <section className="hairline pt-8">
-      <h2 className="mb-3 text-section">Signs it was hand-rolled</h2>
-      <p className="mb-4 max-w-[62ch] text-compact text-fg-muted">
+      <h2 className="text-section mb-3">Signs it was hand-rolled</h2>
+      <p className="text-compact text-fg-muted mb-4 max-w-[62ch]">
         No package is involved in any of these, so nothing would match in a
         package.json. If the code looks like one of them, this rule applies
         anyway, and the conditions above still decide.
       </p>
-      <ul className="max-w-[68ch] space-y-2.5 border-border border-l pl-5">
+      <ul className="border-border max-w-[68ch] space-y-2.5 border-l pl-5">
         {shapes.map((shape) => (
           <li key={shape} className="text-fg-muted">
             {shape}
@@ -421,8 +421,8 @@ function LintRule({ rule }: { rule: Rule }) {
 
   return (
     <section className="hairline pt-8">
-      <h2 className="mb-3 text-section">Already checked by a linter</h2>
-      <p className="max-w-[62ch] text-compact text-fg-muted">
+      <h2 className="text-section mb-3">Already checked by a linter</h2>
+      <p className="text-compact text-fg-muted max-w-[62ch]">
         <a href={lint.url} target="_blank" rel="noreferrer">
           <code className="font-mono">{lint.name}</code>
         </a>{" "}
@@ -442,7 +442,7 @@ function PackageTable({ replaces }: { replaces: readonly string[] }) {
 
   return (
     <section className="hairline pt-8">
-      <h2 className="mb-3 text-section">Packages this covers</h2>
+      <h2 className="text-section mb-3">Packages this covers</h2>
       <ul className="rule-list">
         {sorted.map((pkg) => {
           const size = packageSizes.sizes[pkg];
@@ -455,7 +455,7 @@ function PackageTable({ replaces }: { replaces: readonly string[] }) {
                 href={`https://www.npmjs.com/package/${pkg}`}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono text-compact"
+                className="text-compact font-mono"
               >
                 {pkg}
               </a>
@@ -466,7 +466,7 @@ function PackageTable({ replaces }: { replaces: readonly string[] }) {
           );
         })}
       </ul>
-      <p className="mt-3 text-fg-faint text-metadata">
+      <p className="text-fg-faint text-metadata mt-3">
         Minified and gzipped, captured {packageSizes.fetchedOn}.
       </p>
     </section>
@@ -484,7 +484,7 @@ function FeatureTable({
 }) {
   return (
     <section className="hairline pt-8">
-      <h2 className="mb-3 text-section">Features it needs</h2>
+      <h2 className="text-section mb-3">Features it needs</h2>
       <ul className="rule-list">
         {features.map((feature) => (
           <li
@@ -500,7 +500,7 @@ function FeatureTable({
                 </a>
               )}
               {featureSince(feature) === null ? null : (
-                <span className="ml-2 text-fg-faint text-metadata">
+                <span className="text-fg-faint text-metadata ml-2">
                   since {featureSince(feature)}
                 </span>
               )}
@@ -511,7 +511,7 @@ function FeatureTable({
         ))}
       </ul>
       {cappedBy === null ? null : (
-        <p className="mt-3 max-w-[62ch] text-fg-muted text-metadata">
+        <p className="text-fg-muted text-metadata mt-3 max-w-[62ch]">
           This rule reads as {baselineLabel(status).toLowerCase()} because of{" "}
           {cappedBy}. The other features are better supported.
         </p>

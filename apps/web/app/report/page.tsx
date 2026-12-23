@@ -72,7 +72,7 @@ export default async function ReportPage({ searchParams }: PageProps) {
     <div className="space-y-12">
       <header>
         {payload.projectName === undefined ? null : (
-          <p className="mb-3 font-mono text-fg-faint text-metadata">
+          <p className="text-fg-faint text-metadata mb-3 font-mono">
             {payload.projectName}
           </p>
         )}
@@ -111,7 +111,7 @@ export default async function ReportPage({ searchParams }: PageProps) {
             return (
               <section key={tier.status} className="hairline pt-8 pb-2">
                 <h2 className="text-section">{tier.verdict}</h2>
-                <p className="max-w-[60ch] text-compact text-fg-muted">
+                <p className="text-compact text-fg-muted max-w-[60ch]">
                   {tier.note}
                 </p>
                 <div className="rule-list mt-2">
@@ -125,7 +125,7 @@ export default async function ReportPage({ searchParams }: PageProps) {
         </div>
       )}
 
-      <footer className="hairline space-y-2 pt-6 text-fg-faint text-metadata">
+      <footer className="hairline text-fg-faint text-metadata space-y-2 pt-6">
         <p>
           web-features@{WEB_FEATURES_VERSION} captured {BASELINE_DATA_DATE}.
           Sizes captured {packageSizes.fetchedOn}.
@@ -166,10 +166,10 @@ function Headline({
   if (bytes === 0) {
     return (
       <>
-        <h1 className="mb-4 max-w-[26ch] text-page-title">
+        <h1 className="text-page-title mb-4 max-w-[26ch]">
           {formatHeadline(0, packages)}
         </h1>
-        <p className="max-w-[58ch] text-fg-muted text-lede">
+        <p className="text-fg-muted text-lede max-w-[58ch]">
           Across {categories} {categories === 1 ? "category" : "categories"}.
           None of them has a published size, so there is no weight to quote,
           only the swap itself.
@@ -180,9 +180,9 @@ function Headline({
 
   return (
     <>
-      <p className="mb-2 text-fg-faint text-metadata">up to</p>
-      <h1 className="mb-5 text-hero tabular-nums">{formatBytes(bytes)}</h1>
-      <p className="max-w-[56ch] text-fg-muted text-lede">
+      <p className="text-fg-faint text-metadata mb-2">up to</p>
+      <h1 className="text-hero mb-5 tabular-nums">{formatBytes(bytes)}</h1>
+      <p className="text-fg-muted text-lede max-w-[56ch]">
         that the platform now does natively, across {packages}{" "}
         {packages === 1 ? "dependency" : "dependencies"} in {categories}{" "}
         {categories === 1 ? "category" : "categories"}. Minified and gzipped. It
@@ -190,7 +190,7 @@ function Headline({
         use it.
       </p>
       {unknown ? (
-        <p className="mt-2 text-fg-faint text-metadata">
+        <p className="text-fg-faint text-metadata mt-2">
           Some matched packages have no published size, so the real figure is a
           little higher.
         </p>
@@ -202,10 +202,10 @@ function Headline({
 function EmptyHeadline() {
   return (
     <>
-      <h1 className="mb-4 max-w-[26ch] text-page-title">
+      <h1 className="text-page-title mb-4 max-w-[26ch]">
         Nothing here the platform covers yet
       </h1>
-      <p className="max-w-[58ch] text-fg-muted text-lede">
+      <p className="text-fg-muted text-lede max-w-[58ch]">
         None of these dependencies matched a rule. The catalog only covers cases
         where the platform replaces a library outright.
       </p>
@@ -217,7 +217,7 @@ function BadLink() {
   return (
     <div className="space-y-4">
       <h1 className="text-page-title">That link did not decode</h1>
-      <p className="max-w-[58ch] text-fg-muted">
+      <p className="text-fg-muted max-w-[58ch]">
         Report links carry their whole payload, so a truncated one cannot be
         recovered. Run the check again.
       </p>

@@ -1,4 +1,4 @@
-import { analyze, rules } from "@jomae/catalog";
+import { analyze, resolveBaseline, rules } from "@jomae/catalog";
 import { describe, expect, it } from "vitest";
 import { createPalette } from "./colors.ts";
 import { renderJson, renderReport } from "./render.ts";
@@ -52,12 +52,18 @@ describe("renderReport", () => {
 
   it("still signposts the conditions when not verbose", () => {
     const output = render({ dependencies: { swiper: "^11.0.0" } }, false);
-    expect(output).toMatch(/keep it if \d+ conditions? apply/);
+    expect(output).toMatch(/keep it if \d+ conditions? apply/u);
   });
 
   it("names the feature that caps a multi-feature rule", () => {
+    // Found rather than named: a rule stops being capped the month its last
+    // feature is promoted, and that should not break the refresh.
+    const capped = rules.find(
+      (rule) => resolveBaseline(rule).limitedBy !== null,
+    );
+    if (capped === undefined) throw new Error("no rule is capped any more");
     const output = render({
-      dependencies: { "@floating-ui/react": "^0.26.0" },
+      dependencies: { [capped.replaces[0] as string]: "^1.0.0" },
     });
     expect(output).toContain("capped by");
   });
@@ -143,7 +149,7 @@ describe("guide references", () => {
     };
     const guides = parsed.findings[0]?.guides ?? [];
     expect(guides.length).toBeGreaterThan(0);
-    expect(guides[0]?.url).toMatch(/^https:\/\//);
+    expect(guides[0]?.url).toMatch(/^https:\/\//u);
     expect(guides[0]?.category).not.toBe("");
   });
 });
@@ -209,7 +215,7 @@ describe("condition count grammar", () => {
         verbose: false,
       },
     );
-    expect(output).toMatch(/keep it if \d+ conditions apply/);
+    expect(output).toMatch(/keep it if \d+ conditions apply/u);
   });
 });
 
@@ -357,7 +363,7 @@ describe("renderJson carries the crossing date", () => {
       renderJson(analyze({ dependencies: { axios: "^1.6.0" } }), provenance),
     ) as { findings: Array<{ baseline: { since: string | null } }> };
 
-    expect(parsed.findings[0]?.baseline.since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(parsed.findings[0]?.baseline.since).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
   });
 });
 

@@ -28,8 +28,8 @@ export default function NativePage() {
   return (
     <div className="space-y-10">
       <header>
-        <h1 className="mb-4 text-page-title">What this site uses</h1>
-        <p className="max-w-[62ch] text-fg-muted text-lede">
+        <h1 className="text-page-title mb-4">What this site uses</h1>
+        <p className="text-fg-muted text-lede max-w-[62ch]">
           This site is built from the catalog it publishes. Every feature below
           is doing real work here, and every one that is not Baseline sits
           behind an @supports check with a stated fallback, which is what the
@@ -38,8 +38,8 @@ export default function NativePage() {
       </header>
 
       <section className="hairline pt-8">
-        <h2 className="mb-2 text-section">The one it does not use</h2>
-        <p className="max-w-[62ch] text-compact text-fg-muted">
+        <h2 className="text-section mb-2">The one it does not use</h2>
+        <p className="text-compact text-fg-muted max-w-[62ch]">
           View transitions. Next.js drives navigation through its client router,
           so the cross-document version of the API never fires, and wiring up
           the same-document one would be a claim about this site that is not
@@ -49,7 +49,7 @@ export default function NativePage() {
       </section>
 
       <section className="hairline pt-8">
-        <h2 className="mb-5 text-section">
+        <h2 className="text-section mb-5">
           {NATIVE_USAGE.length} features in use
         </h2>
         <ul className="rule-list">
@@ -70,7 +70,7 @@ function UsageRow({ usage }: { usage: Usage }) {
   return (
     <li className="py-5">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="font-mono text-subsection">{feature.name}</h3>
+        <h3 className="text-subsection font-mono">{feature.name}</h3>
         <BaselineBadge status={feature.status} short={true} />
       </div>
 
@@ -78,23 +78,23 @@ function UsageRow({ usage }: { usage: Usage }) {
         <UsageSupport feature={feature} />
       </div>
 
-      <dl className="max-w-[66ch] space-y-1.5 text-compact">
+      <dl className="text-compact max-w-[66ch] space-y-1.5">
         <div className="flex flex-wrap gap-x-2">
-          <dt className="shrink-0 text-fg-faint">Here</dt>
+          <dt className="text-fg-faint shrink-0">Here</dt>
           <dd className="text-fg-muted">{usage.where}</dd>
         </div>
         <div className="flex flex-wrap gap-x-2">
-          <dt className="shrink-0 text-fg-faint">Instead of</dt>
+          <dt className="text-fg-faint shrink-0">Instead of</dt>
           <dd className="text-fg-muted">{usage.instead}</dd>
         </div>
         <div className="flex flex-wrap gap-x-2">
-          <dt className="shrink-0 text-fg-faint">Without it</dt>
+          <dt className="text-fg-faint shrink-0">Without it</dt>
           <dd className="text-fg-muted">{usage.fallback}</dd>
         </div>
       </dl>
 
       {rule === undefined ? null : (
-        <p className="mt-2.5 text-metadata">
+        <p className="text-metadata mt-2.5">
           <Link href={`/rules/${rule.id}`}>{rule.title}</Link>
         </p>
       )}
@@ -110,7 +110,7 @@ function UsageRow({ usage }: { usage: Usage }) {
 function UsageSupport({ feature }: { feature: ResolvedFeature }) {
   if (hasNoVersions(feature.support)) {
     return feature.partialSupport === null ? (
-      <p className="max-w-[62ch] text-fg-muted text-metadata">
+      <p className="text-fg-muted text-metadata max-w-[62ch]">
         web-features tracks no browser versions for {feature.name} yet.
       </p>
     ) : (

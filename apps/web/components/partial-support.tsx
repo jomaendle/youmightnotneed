@@ -7,8 +7,8 @@ import { BrowserSupport } from "./browser-support";
  * A handful of features report no support row at all, because one small part
  * of them has shipped nowhere. Rendering `feature.support` for those produces
  * four dashes, which reads as "no engine has this" when the part actually in
- * use shipped years ago. Anchor positioning and ::scroll-button are both in
- * that state.
+ * use shipped years ago. Anchor positioning and ::scroll-button have both been
+ * in that state.
  *
  * Two pages need this and each had its own copy, which had already drifted in
  * wording and in the order of the note against the chips. The decision lives
@@ -33,7 +33,7 @@ export function PartialSupportNote({
 
   return (
     <div className="w-full">
-      <p className="mb-2 max-w-[62ch] text-fg-muted text-metadata">
+      <p className="text-fg-muted text-metadata mb-2 max-w-[62ch]">
         web-features publishes no version for {feature.name} as a whole, because
         a small part of it has not shipped anywhere. These are the versions for{" "}
         <code className="font-mono">{partial.key}</code>, the part this{" "}

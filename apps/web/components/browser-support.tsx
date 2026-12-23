@@ -21,7 +21,7 @@ export function BrowserSupport({
         return (
           <li
             key={browser}
-            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-compact ${
+            className={`text-compact flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${
               version === null
                 ? "border-border text-fg-faint"
                 : "border-border bg-bg-subtle text-fg"

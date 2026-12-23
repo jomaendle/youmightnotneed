@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -16,6 +16,7 @@
       "!pnpm-lock.yaml",
       "!**/*.css",
       "!**/*.svg",
+      "!**/*.md",
       "!packages/catalog/src/generated"
     ]
   },
@@ -46,12 +47,9 @@
       "style": "on",
       "suspicious": "on",
       "nursery": {
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "level": "error",
-          "fix": "safe",
-          "options": {
-            "functions": ["cn", "clsx", "cva"]
-          }
+          "fix": "safe"
         }
       }
     }
@@ -107,7 +105,9 @@
             "noUnknownPseudoClass": "off",
             "noUndeclaredDependencies": "off",
             "noSolidDestructuredProps": "off",
-            "useQwikValidLexicalScope": "off"
+            "useQwikValidLexicalScope": "off",
+            "noReactNativeRawText": "off",
+            "usePlaywrightValidDescribeCallback": "off"
           },
           "suspicious": {
             "noConsole": {

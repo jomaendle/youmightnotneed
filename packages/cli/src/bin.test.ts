@@ -331,7 +331,7 @@ describe("stdout survives a pipe", () => {
     const parsed = JSON.parse(result.stdout) as {
       provenance?: { baselineOn: string; webFeaturesVersion: string };
     };
-    expect(parsed.provenance?.baselineOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(parsed.provenance?.baselineOn).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
     expect(parsed.provenance?.webFeaturesVersion).toBeTruthy();
   });
 });
@@ -503,7 +503,7 @@ describe("--since narrows the report to recent Baseline crossings", () => {
     const report = JSON.parse(run([projectDir, "--json"]).stdout) as JsonReport;
     const fetchFinding = report.findings.find((f) => f.ruleId === "fetch");
 
-    expect(fetchFinding?.baseline.since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(fetchFinding?.baseline.since).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
   });
 
   it("omits the top-level since block when the flag is absent", () => {

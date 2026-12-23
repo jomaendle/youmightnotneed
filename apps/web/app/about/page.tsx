@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <div className="max-w-[62ch] space-y-8">
       <header>
-        <h1 className="mb-4 text-page-title">About</h1>
+        <h1 className="text-page-title mb-4">About</h1>
         <p className="text-fg-muted text-lede">
           I build for the web, and I got tired of seeing packages installed for
           things the browser already does. This site is a lookup table from

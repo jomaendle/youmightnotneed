@@ -5,6 +5,7 @@
     { "repo": "jomaendle/youmightnotneed" }
   ],
   "commit": false,
+  "format": false,
   "fixed": [],
   "linked": [],
   "access": "public",
