@@ -85,6 +85,20 @@ export const baselineSnapshot: BaselineSnapshot = {
       },
       "partialSupport": null
     },
+    "appearance": {
+      "name": "appearance",
+      "baseline": "high",
+      "lowDate": "2022-03-14",
+      "highDate": "2024-09-14",
+      "spec": "https://drafts.csswg.org/css-ui-4/#appearance-switching",
+      "support": {
+        "chrome": "84",
+        "edge": "84",
+        "firefox": "80",
+        "safari": "15.4"
+      },
+      "partialSupport": null
+    },
     "array-group": {
       "name": "Array grouping",
       "baseline": "high",
@@ -533,6 +547,20 @@ export const baselineSnapshot: BaselineSnapshot = {
       },
       "partialSupport": null
     },
+    "input-checkbox": {
+      "name": "<input type=\"checkbox\">",
+      "baseline": "high",
+      "lowDate": "2015-07-29",
+      "highDate": "2018-01-29",
+      "spec": "https://html.spec.whatwg.org/multipage/input.html#checkbox-state-(type=checkbox)",
+      "support": {
+        "chrome": "1",
+        "edge": "12",
+        "firefox": "3.6",
+        "safari": "3"
+      },
+      "partialSupport": null
+    },
     "input-date-time": {
       "name": "Date and time <input> types",
       "baseline": "high",
@@ -572,6 +600,20 @@ export const baselineSnapshot: BaselineSnapshot = {
         "edge": "12",
         "firefox": "3.6",
         "safari": "4"
+      },
+      "partialSupport": null
+    },
+    "input-range": {
+      "name": "<input type=\"range\">",
+      "baseline": "high",
+      "lowDate": "2017-03-16",
+      "highDate": "2019-09-16",
+      "spec": "https://html.spec.whatwg.org/multipage/input.html#range-state-(type=range)",
+      "support": {
+        "chrome": "4",
+        "edge": "12",
+        "firefox": "23",
+        "safari": "3.1"
       },
       "partialSupport": null
     },
@@ -883,6 +925,20 @@ export const baselineSnapshot: BaselineSnapshot = {
       },
       "partialSupport": null
     },
+    "sanitizer": {
+      "name": "Sanitizer API",
+      "baseline": false,
+      "lowDate": null,
+      "highDate": null,
+      "spec": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-sanitization",
+      "support": {
+        "chrome": "159",
+        "edge": "159",
+        "firefox": "158",
+        "safari": null
+      },
+      "partialSupport": null
+    },
     "screen-wake-lock": {
       "name": "Screen wake lock",
       "baseline": "low",
@@ -1034,6 +1090,20 @@ export const baselineSnapshot: BaselineSnapshot = {
         "edge": "79",
         "firefox": "6",
         "safari": "5"
+      },
+      "partialSupport": null
+    },
+    "set-methods": {
+      "name": "Set methods",
+      "baseline": "high",
+      "lowDate": "2024-06-11",
+      "highDate": "2026-12-11",
+      "spec": "https://tc39.es/ecma262/multipage/keyed-collections.html#sec-properties-of-the-set-prototype-object",
+      "support": {
+        "chrome": "122",
+        "edge": "122",
+        "firefox": "127",
+        "safari": "17"
       },
       "partialSupport": null
     },

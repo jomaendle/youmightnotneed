@@ -200,7 +200,7 @@ function footer(options: RenderOptions, hasGuides: boolean): string {
   const { provenance } = options;
   const lines = [
     `Baseline from web-features@${provenance.webFeaturesVersion}, captured ${provenance.baselineOn}.`,
-    `Sizes from bundlephobia, captured ${provenance.sizesOn}.`,
+    `Sizes from bundlephobia or a local build, captured ${provenance.sizesOn}.`,
   ];
   if (hasGuides) {
     lines.push(

@@ -51,9 +51,11 @@ import { pointerEvents } from "./pointer-events.ts";
 import { popover } from "./popover.ts";
 import { progressIndicator } from "./progress-indicator.ts";
 import { randomUuid } from "./random-uuid.ts";
+import { rangeSlider } from "./range-slider.ts";
 import { relativeTime } from "./relative-time.ts";
 import { resizablePanels } from "./resizable-panels.ts";
 import { resizeObserver } from "./resize-observer.ts";
+import { sanitizer } from "./sanitizer.ts";
 import { screenWakeLock } from "./screen-wake-lock.ts";
 import { scrollAnimations } from "./scroll-animations.ts";
 import { scrollIntoView } from "./scroll-into-view.ts";
@@ -62,6 +64,7 @@ import { scrollbars } from "./scrollbars.ts";
 import { segmenter } from "./segmenter.ts";
 import { select } from "./select.ts";
 import { serverSentEvents } from "./server-sent-events.ts";
+import { setMethods } from "./set-methods.ts";
 import { signalTimeout } from "./signal-timeout.ts";
 import { smoothScroll } from "./smooth-scroll.ts";
 import { speculationRules } from "./speculation-rules.ts";
@@ -72,6 +75,7 @@ import { structuredCloneRule } from "./structured-clone.ts";
 import { temporal } from "./temporal.ts";
 import { textBoxTrim } from "./text-box-trim.ts";
 import { textWrapBalance } from "./text-wrap-balance.ts";
+import { toggleSwitch } from "./toggle-switch.ts";
 import { urlPattern } from "./url-pattern.ts";
 import { urlSearchParams } from "./url-search-params.ts";
 import { viewTransitions } from "./view-transitions.ts";
@@ -200,6 +204,10 @@ const rawRules: readonly Rule[] = [
   urlPattern,
   withResolvers,
   signalTimeout,
+  setMethods,
+  sanitizer,
+  rangeSlider,
+  toggleSwitch,
 ];
 
 /**

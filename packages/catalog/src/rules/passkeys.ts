@@ -45,4 +45,5 @@ await fetch("/register", {
       "a Uint8Array built by looping over atob output to turn a server challenge into bytes",
     ],
   },
+  guides: ["passkey-registration", "passkey-authentication"],
 };

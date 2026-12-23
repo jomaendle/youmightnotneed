@@ -2269,6 +2269,109 @@ button:disabled { opacity: 0.4; cursor: default; border-color: var(--c-border); 
 `,
     ),
   },
+  "range-slider": {
+    height: 200,
+    html: wrapDemo(
+      `
+<div style="display:flex; flex-direction:column; align-items:center; gap:0.75rem;">
+  <label for="volume">Volume <output id="out" for="volume">40</output></label>
+  <input type="range" id="volume" min="0" max="100" step="5" value="40" style="inline-size:14rem; accent-color:var(--c-accent);">
+  <p class="demo-hint" style="text-align:center;">Focus it and try the arrow keys, Home and End.</p>
+</div>
+<script>
+  const volume = document.getElementById("volume");
+  const out = document.getElementById("out");
+  volume.addEventListener("input", () => {
+    out.value = volume.value;
+  });
+</script>
+`,
+    ),
+  },
+  "toggle-switch": {
+    height: 200,
+    html: wrapDemo(
+      `
+<div style="display:flex; flex-direction:column; gap:0.75rem;">
+  <label class="row"><input type="checkbox" role="switch" checked> Notifications</label>
+  <label class="row"><input type="checkbox" role="switch"> Weekly summary</label>
+  <p class="demo-hint">Two checkboxes. Space toggles them and the label is clickable.</p>
+</div>
+`,
+      `
+.row { display:flex; align-items:center; gap:0.625rem; cursor:pointer; }
+[role="switch"] {
+  appearance:none; margin:0; inline-size:2.5rem; block-size:1.5rem; border-radius:1rem;
+  background:radial-gradient(circle, #fff 0.5rem, transparent 0.55rem) left / 1.5rem 100% no-repeat #767676;
+  transition:background-position 0.15s;
+}
+[role="switch"]:checked { background-position:right; background-color:#007a4d; }
+[role="switch"]:focus-visible { outline:2px solid; outline-offset:2px; }
+@media (forced-colors: active) { [role="switch"] { appearance:auto; } }
+`,
+    ),
+  },
+  "html-sanitizer": {
+    height: 300,
+    html: wrapDemo(
+      `
+<div style="display:flex; flex-direction:column; gap:0.75rem; inline-size:min(100%, 26rem);">
+  <label for="source" class="demo-hint">Untrusted HTML</label>
+  <textarea id="source" rows="3" class="mono">&lt;p onclick="alert(1)"&gt;Hello &lt;b&gt;there&lt;/b&gt; &lt;a href="javascript:alert(1)"&gt;link&lt;/a&gt;&lt;/p&gt;</textarea>
+  <div id="result" hidden></div>
+  <span class="demo-hint">What setHTML() keeps</span>
+  <pre id="out" class="mono"></pre>
+</div>
+<script>
+  const source = document.getElementById("source");
+  const result = document.getElementById("result");
+  const out = document.getElementById("out");
+  function render() {
+    if (!("setHTML" in Element.prototype)) {
+      out.textContent = "setHTML() is not in this browser yet.";
+      return;
+    }
+    result.setHTML(source.value);
+    out.textContent = result.innerHTML;
+  }
+  source.addEventListener("input", render);
+  render();
+</script>
+`,
+      `
+.mono { margin:0; font-family:ui-monospace, monospace; font-size:0.8125rem; color:var(--c-fg); background:var(--c-bg-subtle); border:1px solid var(--c-border); border-radius:0.375rem; padding:0.5rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+`,
+    ),
+  },
+  "set-methods": {
+    height: 220,
+    html: wrapDemo(
+      `
+<pre id="out" class="mono"></pre>
+<script>
+  const selected = new Set(["css", "html", "svg"]);
+  const saved = new Set(["html", "svg", "wasm"]);
+  const out = document.getElementById("out");
+
+  if (typeof Set.prototype.union !== "function") {
+    out.textContent = "Set methods are not in this browser yet.";
+  } else {
+    out.textContent = [
+      "selected      css, html, svg",
+      "saved         html, svg, wasm",
+      "",
+      "union         " + [...selected.union(saved)].join(", "),
+      "intersection  " + [...selected.intersection(saved)].join(", "),
+      "difference    " + [...selected.difference(saved)].join(", "),
+    ].join("\\n");
+  }
+</script>
+`,
+      `
+.mono { margin:0; font-family:ui-monospace, monospace; font-size:0.8125rem; color:var(--c-fg-muted); line-height:1.8; }
+`,
+    ),
+  },
 };
 
 /**

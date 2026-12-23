@@ -75,9 +75,10 @@ export function MethodologyDialog({
               is only as available as the worse one.
             </p>
             <p>
-              Sizes are minified and gzipped, from bundlephobia, captured{" "}
-              {sizesOn}. They describe a whole package, so a total assumes a
-              full replacement. That is why every figure says "up to".
+              Sizes are minified and gzipped, captured {sizesOn}. They come from
+              bundlephobia, or from a local build where it has no answer. They
+              describe a whole package, so a total assumes a full replacement.
+              That is why every figure says "up to".
             </p>
             <p>
               A dependency being installed is not proof of what it is used for.

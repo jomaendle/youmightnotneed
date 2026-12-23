@@ -6,6 +6,11 @@
  * with the date it was taken, so a report can say where its numbers came from
  * and how old they are.
  *
+ * Numbers come from bundlephobia. When it will not answer for a package that
+ * has no size yet, `--missing` builds the package here instead and marks the
+ * entry, so a new rule does not wait on a third party. A full run rebuilds
+ * the marked entries bundlephobia still refuses.
+ *
  * Existing entries survive a failed fetch, so one flaky request cannot quietly
  * erase the data. Packages that fail are reported at the end.
  *
@@ -15,6 +20,7 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { rules } from "../packages/catalog/src/rules/index.ts";
+import { measureLocally } from "./measure-locally.ts";
 import { UNSIZEABLE } from "./unsizeable.ts";
 
 /**
@@ -38,13 +44,27 @@ const outFile = join(here, "../packages/catalog/src/generated/sizes.ts");
 const API = "https://bundlephobia.com/api/size";
 const USER_AGENT =
   "youmightnotneed/refresh-sizes (+https://github.com/jomaendle/youmightnotneed)";
-const CONCURRENCY = 3;
-const DELAY_MS = 350;
+
+/**
+ * `--missing` measures only packages that have no size yet, for a new rule.
+ * The full run asks for every package, bundlephobia rate-limits that, and one
+ * fall-back discards the lot, new measurements included. Existing entries and
+ * their date are left alone here, so nothing old is stamped as fresh.
+ */
+const onlyMissing = process.argv.includes("--missing");
+
+// A handful of packages can afford to go one at a time and wait out a rate
+// limit. Hundreds cannot.
+const CONCURRENCY = onlyMissing ? 1 : 3;
+const DELAY_MS = onlyMissing ? 5000 : 350;
+const ATTEMPTS = onlyMissing ? 6 : 4;
+const MAX_WAIT_MS = 60_000;
 
 interface SizeEntry {
   gzip: number;
   raw: number;
   version: string;
+  measured?: "local";
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -59,18 +79,25 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * committed sizes. A missing file is different and genuinely fine, because
  * there is nothing to lose.
  */
-function readExisting(): Record<string, SizeEntry> {
-  if (!existsSync(outFile)) return {};
+function readExisting(): {
+  fetchedOn: string;
+  sizes: Record<string, SizeEntry>;
+} {
+  if (!existsSync(outFile)) {
+    return { fetchedOn: new Date().toISOString().slice(0, 10), sizes: {} };
+  }
   const source = readFileSync(outFile, "utf8");
   const start = source.indexOf("{", source.indexOf("packageSizes"));
   const end = source.lastIndexOf("}");
   try {
     if (start === -1) throw new Error("no packageSizes object found");
     const parsed = JSON.parse(source.slice(start, end + 1)) as {
+      fetchedOn?: string;
       sizes?: Record<string, SizeEntry>;
     };
     if (!parsed.sizes) throw new Error("no sizes map in packageSizes");
-    return parsed.sizes;
+    if (!parsed.fetchedOn) throw new Error("no fetchedOn in packageSizes");
+    return { fetchedOn: parsed.fetchedOn, sizes: parsed.sizes };
   } catch (error) {
     console.error(
       `\nCould not read the committed snapshot at ${outFile}: ${error instanceof Error ? error.message : error}.`,
@@ -82,38 +109,85 @@ function readExisting(): Record<string, SizeEntry> {
   }
 }
 
+/** Why the last attempt for a package failed, for the summary. */
+const reasons = new Map<string, string>();
+
+/** `retryInMs` is absent when asking again is pointless. */
+type Attempt = { entry: SizeEntry } | { reason: string; retryInMs?: number };
+
+/** One request. Decides what the answer means, and leaves waiting to the caller. */
+async function requestSize(pkg: string, backoff: number): Promise<Attempt> {
+  const res = await fetch(`${API}?package=${encodeURIComponent(pkg)}`, {
+    headers: { "User-Agent": USER_AGENT },
+  });
+  if (res.status === 429) {
+    const asked = Number(res.headers.get("retry-after")) * 1000 || 0;
+    const reason = `rate limited, asked to wait ${asked / 1000}s`;
+    // Longer than this run is willing to wait, so do not ask again early.
+    if (asked > MAX_WAIT_MS) return { reason };
+    return { reason, retryInMs: Math.max(asked, 2 * backoff) };
+  }
+  if (!res.ok) return { reason: `HTTP ${res.status}` };
+  const json = (await res.json()) as Partial<{
+    gzip: number;
+    size: number;
+    version: string;
+  }>;
+  if (typeof json.gzip !== "number") {
+    return { reason: "no gzip size in the response" };
+  }
+  const { gzip, size: raw = gzip, version = "unknown" } = json;
+  return { entry: { gzip, raw, version } };
+}
+
 async function fetchSize(pkg: string): Promise<SizeEntry | null> {
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    try {
-      const res = await fetch(`${API}?package=${encodeURIComponent(pkg)}`, {
-        headers: { "User-Agent": USER_AGENT },
-      });
-      if (res.status === 429) {
-        await sleep(2000 * 2 ** attempt);
-        continue;
-      }
-      if (!res.ok) return null;
-      const json = (await res.json()) as {
-        gzip?: number;
-        size?: number;
-        version?: string;
-      };
-      if (typeof json.gzip !== "number") return null;
-      return {
-        gzip: json.gzip,
-        raw: json.size ?? json.gzip,
-        version: json.version ?? "unknown",
-      };
-    } catch {
-      await sleep(1000 * 2 ** attempt);
-    }
+  for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+    const backoff = 1000 * 2 ** attempt;
+    const result = await requestSize(pkg, backoff).catch(
+      (error: unknown): Attempt => ({
+        reason: error instanceof Error ? error.message : String(error),
+        retryInMs: backoff,
+      }),
+    );
+    if ("entry" in result) return result.entry;
+    reasons.set(pkg, result.reason);
+    if (result.retryInMs === undefined) return null;
+    await sleep(result.retryInMs);
   }
   return null;
 }
 
-const packages = [...new Set(rules.flatMap((r) => r.replaces))].sort();
-const existing = readExisting();
-const sizes: Record<string, SizeEntry> = {};
+/** Builds the package here. Null when that fails too, with both reasons kept. */
+async function buildSize(pkg: string): Promise<SizeEntry | null> {
+  const refused = reasons.get(pkg) ?? "no answer";
+  try {
+    const entry = await measureLocally(pkg);
+    builtHere.push(`${pkg} (bundlephobia: ${refused})`);
+    return entry;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    reasons.set(
+      pkg,
+      `bundlephobia: ${refused}, local build: ${message.split("\n")[0]}`,
+    );
+    return null;
+  }
+}
+
+/** Measured by a local build in this run, for the summary. */
+const builtHere: string[] = [];
+
+const claimed = [...new Set(rules.flatMap((r) => r.replaces))].sort();
+const { fetchedOn: existingDate, sizes: existing } = readExisting();
+
+const packages = onlyMissing
+  ? claimed.filter((pkg) => !(existing[pkg] || UNSIZEABLE.has(pkg)))
+  : claimed;
+if (onlyMissing && packages.length === 0) {
+  console.info("Every claimed package already has a size.");
+  process.exit(0);
+}
+const sizes: Record<string, SizeEntry> = onlyMissing ? { ...existing } : {};
 const failed: string[] = [];
 /**
  * Claimed packages that had a size and could not fetch one now, so their old
@@ -129,7 +203,16 @@ console.info(`Fetching sizes for ${packages.length} packages...`);
 for (let i = 0; i < packages.length; i += CONCURRENCY) {
   const batch = packages.slice(i, i + CONCURRENCY);
   const results = await Promise.all(
-    batch.map(async (pkg) => [pkg, await fetchSize(pkg)] as const),
+    batch.map(async (pkg) => {
+      const fetched = await fetchSize(pkg);
+      // A full run stamps today's date, so an entry that was built here last
+      // time is built again, not carried forward under a date it never had.
+      const mayBuild = onlyMissing || existing[pkg]?.measured === "local";
+      return [
+        pkg,
+        fetched ?? (mayBuild ? await buildSize(pkg) : null),
+      ] as const;
+    }),
   );
   for (const [pkg, entry] of results) {
     const previous = existing[pkg];
@@ -140,10 +223,12 @@ for (let i = 0; i < packages.length; i += CONCURRENCY) {
       // A package known to be unbuildable keeps its old number without
       // tripping the guard. Otherwise the first time a sized package joins
       // UNSIZEABLE, every later refresh bails and the snapshot freezes.
-      if (!UNSIZEABLE.has(pkg)) fellBack.push(pkg);
+      // The same goes for one that bundlephobia refuses and that no longer
+      // builds here.
+      if (!(UNSIZEABLE.has(pkg) || previous.measured)) fellBack.push(pkg);
       failed.push(`${pkg} (kept previous value)`);
     } else {
-      failed.push(pkg);
+      failed.push(`${pkg} (${reasons.get(pkg) ?? "unknown reason"})`);
     }
   }
   process.stdout.write(
@@ -196,7 +281,10 @@ for (const key of Object.keys(sizes).sort()) {
   if (value) ordered[key] = value;
 }
 
-const fetchedOn = new Date().toISOString().slice(0, 10);
+// The oldest measurement decides the date, so a partial run keeps the old one.
+const fetchedOn = onlyMissing
+  ? existingDate
+  : new Date().toISOString().slice(0, 10);
 
 writeFileSync(
   outFile,
@@ -211,6 +299,8 @@ export interface PackageSize {
   raw: number;
   /** The version measured. */
   version: string;
+  /** Set when bundlephobia gave no answer and a local build was measured. */
+  measured?: "local";
 }
 
 export interface SizeSnapshot {
@@ -231,6 +321,10 @@ export const packageSizes: SizeSnapshot = ${JSON.stringify(
 );
 
 console.info(`Wrote ${Object.keys(ordered).length} package sizes.`);
+if (builtHere.length > 0) {
+  console.info(`\nBuilt here instead, ${builtHere.length} package(s):`);
+  for (const name of builtHere) console.info(`  ${name}`);
+}
 if (failed.length > 0) {
   console.warn(`\nNo size for ${failed.length} package(s):`);
   for (const name of failed) console.warn(`  ${name}`);

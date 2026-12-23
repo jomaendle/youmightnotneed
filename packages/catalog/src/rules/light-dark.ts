@@ -37,4 +37,5 @@ export const lightDark: Rule = {
       "a prefers-color-scheme media query listener in JavaScript that toggles a class on documentElement",
     ],
   },
+  guides: ["dark-mode-toggle"],
 };

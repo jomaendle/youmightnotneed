@@ -3,7 +3,7 @@
 
 # The catalog
 
-Every rule, 81 of them, covering 312 npm packages.
+Every rule, 85 of them, covering 322 npm packages.
 Support is the Baseline tier of the least-supported feature the replacement
 needs, so a rule reads as limited if any one part of it is.
 
@@ -66,10 +66,13 @@ were about to install.
 | making HTTP requests from the browser or from Node 18.0.0 and up | fetch() | widely available | `fetch` |
 | making in-page anchor links scroll smoothly to their target | scroll-behavior: smooth with scroll-margin-top | widely available | `smooth-scroll` |
 | matching a URL against a route pattern and reading the named parameters | URLPattern | newly available | `urlpattern` |
+| merging, intersecting or subtracting two lists of ids, tags or other primitive values | Set.prototype.union(), intersection() and difference() | widely available | `set-methods` |
 | offering a file the page generated for the user to save | a Blob object URL on a download link | widely available | `file-download` |
 | passing messages between parts of an app through a small event bus | EventTarget with CustomEvent | widely available | `event-target` |
 | pausing or resuming work, such as polling or video playback, based on whether the tab is visible | document.visibilityState and the visibilitychange event | widely available | `page-visibility` |
+| picking one number from a range by dragging, such as volume, zoom or a price limit | <input type="range"> | widely available | `range-slider` |
 | prefetching or prerendering the page a visitor is likely to open next | speculation rules | limited | `speculation-rules` |
+| putting HTML from users or a third party into the page | element.setHTML() | limited | `html-sanitizer` |
 | reading or building a query string, or pulling a URL apart | URLSearchParams and the URL constructor | widely available | `url-search-params` |
 | reading or writing cookies from the browser | cookieStore | limited | `cookie-store` |
 | reading text aloud with the browser's own text-to-speech engine | SpeechSynthesis and SpeechSynthesisUtterance | widely available | `speech-synthesis` |
@@ -94,6 +97,7 @@ were about to install.
 | toggling an element, such as a video player or image viewer, into and out of fullscreen | Element.requestFullscreen() | limited | `fullscreen` |
 | truncating a block of text to a fixed number of lines with an ellipsis | -webkit-line-clamp | widely available | `line-clamp` |
 | turning a country, language, script or currency code into its name in a given locale | Intl.DisplayNames | widely available | `intl-display-names` |
+| turning a setting on or off with a control that looks like a switch | <input type="checkbox" role="switch"> | widely available | `toggle-switch` |
 | validating form fields and showing which ones are wrong | constraint validation with :user-invalid | widely available | `form-validation` |
 | waiting on a webfont before doing something, or swapping a class once it loads | document.fonts with font-display | widely available | `font-loading` |
 
@@ -158,6 +162,7 @@ for keeping the dependency come from the URL or the CLI above.
 - `form-validation`: jquery-validation, parsleyjs
 - `fullscreen`: screenfull, react-full-screen, vue-fullscreen
 - `height-auto-animation`: react-collapse, react-animate-height, react-smooth-collapse
+- `html-sanitizer`: dompurify
 - `inert`: focus-trap, focus-trap-react, react-focus-lock, focus-lock, vue-focus-lock, wicg-inert, aria-hidden, @a11y/focus-trap
 - `intersection-observer`: react-intersection-observer, react-visibility-sensor, react-in-viewport, svelte-intersection-observer, intersection-observer
 - `intl-display-names`: i18n-iso-countries, country-list, iso-639-1
@@ -179,6 +184,7 @@ for keeping the dependency come from the URL or the CLI above.
 - `progress-indicator`: react-spinners, spinkit, react-loader-spinner, ldrs
 - `promise-withresolvers`: p-defer, defer-promise
 - `random-uuid`: uuid, uuidv4, @lukeed/uuid, uuid-random
+- `range-slider`: rc-slider, react-slider, nouislider
 - `relative-time`: javascript-time-ago, timeago.js, react-timeago
 - `resizable-panels`: re-resizable
 - `resize-observer`: resize-observer-polyfill, @juggle/resize-observer
@@ -186,6 +192,7 @@ for keeping the dependency come from the URL or the CLI above.
 - `scroll-driven-animations`: aos, scrollreveal, wowjs, wow.js, scrollmagic, rellax
 - `scroll-into-view`: scroll-into-view-if-needed, compute-scroll-into-view, smooth-scroll-into-view-if-needed
 - `server-sent-events`: eventsource, event-source-polyfill
+- `set-methods`: lodash.union, lodash.intersection, lodash.difference
 - `smooth-scroll`: react-scroll, smoothscroll-polyfill, scroll-behavior-polyfill, smooth-scroll, jump.js, vue-scrollto
 - `speculation-rules`: quicklink, instant.page
 - `speech-recognition`: annyang, react-speech-recognition
@@ -196,6 +203,7 @@ for keeping the dependency come from the URL or the CLI above.
 - `temporal`: moment-timezone, spacetime, @js-joda/core, js-joda
 - `text-box-trim`: capsize, @capsizecss/core, @capsizecss/metrics
 - `text-wrap-balance`: react-wrap-balancer, balance-text
+- `toggle-switch`: react-switch, rc-switch, react-toggle
 - `url-search-params`: query-string, qs, querystringify, url-parse
 - `urlpattern`: path-to-regexp, url-pattern, route-parser
 - `view-transitions`: next-view-transitions, react-page-transition, barba.js, swup
@@ -218,6 +226,7 @@ and read its conditions before changing anything.
 | --- | --- | --- | --- |
 | Date.now() joined to Math.random().toString(36) to make something unique enough | `random-uuid` | crypto.randomUUID() | widely available |
 | a $ or qs helper wrapping querySelectorAll to get chaining back after the library was removed | `jquery` | querySelectorAll(), classList and addEventListener() | widely available |
+| a DOMParser pass that walks the tree and deletes any tag missing from an array of permitted names | `html-sanitizer` | element.setHTML() | limited |
 | a ResizeObserver toggling size classes on an element so it can style itself by its own width | `container-queries` | Container queries | widely available |
 | a SHA-256 or HMAC implementation pasted into the project as a single file of bit-shifting helpers | `web-crypto` | crypto.subtle | widely available |
 | a Uint8Array built by looping over atob output to turn a server challenge into bytes | `passkeys` | navigator.credentials with PublicKeyCredential | newly available |
@@ -232,6 +241,8 @@ and read its conditions before changing anything.
 | a count === 1 ternary picking between two words, or a bare + "s" appended to a noun | `plural-rules` | Intl.PluralRules | widely available |
 | a data: URI assigned to window.location to trigger a save, which truncates on larger files | `file-download` | a Blob object URL on a download link | widely available |
 | a date rebuilt through UTC offsets with getTimezoneOffset, to move a timestamp into another zone | `temporal` | Temporal | newly available |
+| a div or button with an onClick that flips a boolean and slides an inner circle, often with no role or keyboard handling | `toggle-switch` | <input type="checkbox" role="switch"> | widely available |
+| a div track with a positioned thumb, moved by pointermove and a percentage worked out from getBoundingClientRect | `range-slider` | <input type="range"> | widely available |
 | a div with a CSS keyframe rotation and a border-radius, standing in for a spinner, usually with no role or aria-label | `progress-indicator` | <progress> | widely available |
 | a div with role=dialog and aria-modal, placed with position fixed and a z-index over the page | `dialog-element` | <dialog> with showModal() | widely available |
 | a div with role=listbox and children with role=option, wired to arrow keys and Enter by hand | `customizable-select` | appearance: base-select on <select> | limited |
@@ -256,10 +267,12 @@ and read its conditions before changing anything.
 | a querySelectorAll over a list of focusable selectors, used to decide where focus is allowed to go | `inert` | the inert attribute | widely available |
 | a regex inserting thousands separators into a number's string form | `number-format` | Intl.NumberFormat | widely available |
 | a regex over surrogate pairs to split a string into what the author is calling characters | `intl-segmenter` | Intl.Segmenter | widely available |
+| a regular expression that strips script tags or on* attributes from a string before it is assigned to innerHTML | `html-sanitizer` | element.setHTML() | limited |
 | a request helper that sets Content-Type and stringifies the body on every call, written once per project and imported everywhere | `fetch` | fetch() | widely available |
 | a requestAnimationFrame loop easing scrollTop from where it is toward a target | `smooth-scroll` | scroll-behavior: smooth with scroll-margin-top | widely available |
 | a requestAnimationFrame loop interpolating a style property between two values, with its own easing function | `web-animations` | element.animate() | widely available |
 | a resize listener comparing window.innerWidth against a breakpoint number kept in JavaScript | `match-media` | matchMedia() | widely available |
+| a role=slider element with its own arrow key handler and aria-valuenow updates | `range-slider` | <input type="range"> | widely available |
 | a scroll listener deciding which images are close enough to start loading | `lazy-loading` | loading="lazy" | widely available |
 | a scroll listener on a horizontal strip dividing scrollLeft by item width to work out the active index | `carousel-scroll-markers` | CSS scroll-snap with ::scroll-button() and ::scroll-marker() | limited |
 | a scroll listener setting a progress bar's width from scrollY over scrollHeight | `scroll-driven-animations` | animation-timeline: view() and scroll() | newly available |
@@ -279,6 +292,7 @@ and read its conditions before changing anything.
 | a touched or dirty flag tracked per field so an error only appears after the field has been left | `form-validation` | constraint validation with :user-invalid | widely available |
 | a transitionend listener setting height back to auto once an opening animation has finished | `height-auto-animation` | interpolate-size: allow-keywords, or calc-size() | limited |
 | a v4 id built from Math.random() and a template string of x and y placeholders | `random-uuid` | crypto.randomUUID() | widely available |
+| a visually hidden checkbox next to a styled span that draws the track | `toggle-switch` | <input type="checkbox" role="switch"> | widely available |
 | a wrapper div whose inline width is set to a percentage string to draw a filled bar | `progress-indicator` | <progress> | widely available |
 | absolutely positioning items after measuring them so the gaps between rows close up | `css-masonry` | display: grid-lanes | limited |
 | adding 86400000 milliseconds to a timestamp to mean tomorrow, which is an hour out on the two days a year the offset changes | `temporal` | Temporal | newly available |
@@ -344,5 +358,6 @@ and belong in CI rather than in a review.
 | `unicorn/prefer-observer-apis` | `intersection-observer` | IntersectionObserver |
 | `unicorn/prefer-observer-apis` | `resize-observer` | ResizeObserver |
 | `unicorn/prefer-promise-with-resolvers` | `promise-withresolvers` | Promise.withResolvers() |
+| `unicorn/prefer-set-methods` | `set-methods` | Set.prototype.union(), intersection() and difference() |
 | `unicorn/prefer-structured-clone` | `structured-clone` | structuredClone() |
 | `unicorn/prefer-url-search-parameters` | `url-search-params` | URLSearchParams and the URL constructor |

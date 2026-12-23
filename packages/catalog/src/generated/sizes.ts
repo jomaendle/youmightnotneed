@@ -9,6 +9,8 @@ export interface PackageSize {
   raw: number;
   /** The version measured. */
   version: string;
+  /** Set when bundlephobia gave no answer and a local build was measured. */
+  measured?: "local";
 }
 
 export interface SizeSnapshot {
@@ -333,6 +335,12 @@ export const packageSizes: SizeSnapshot = {
       "raw": 11616,
       "version": "0.5.6"
     },
+    "dompurify": {
+      "gzip": 13163,
+      "raw": 33126,
+      "version": "3.5.2",
+      "measured": "local"
+    },
     "downloadjs": {
       "gzip": 1289,
       "raw": 2449,
@@ -593,9 +601,24 @@ export const packageSizes: SizeSnapshot = {
       "raw": 9124,
       "version": "4.5.0"
     },
+    "lodash.difference": {
+      "gzip": 2186,
+      "raw": 5386,
+      "version": "4.5.0"
+    },
     "lodash.groupby": {
       "gzip": 4384,
       "raw": 11514,
+      "version": "4.6.0"
+    },
+    "lodash.intersection": {
+      "gzip": 2062,
+      "raw": 5078,
+      "version": "4.4.0"
+    },
+    "lodash.union": {
+      "gzip": 2013,
+      "raw": 4876,
       "version": "4.6.0"
     },
     "lodash.words": {
@@ -733,6 +756,11 @@ export const packageSizes: SizeSnapshot = {
       "raw": 15092,
       "version": "0.12.0"
     },
+    "nouislider": {
+      "gzip": 9338,
+      "raw": 27047,
+      "version": "15.8.1"
+    },
     "nprogress": {
       "gzip": 2344,
       "raw": 4096,
@@ -857,6 +885,16 @@ export const packageSizes: SizeSnapshot = {
       "gzip": 3714,
       "raw": 9003,
       "version": "4.0.0"
+    },
+    "rc-slider": {
+      "gzip": 8662,
+      "raw": 22489,
+      "version": "11.1.9"
+    },
+    "rc-switch": {
+      "gzip": 3331,
+      "raw": 7304,
+      "version": "4.1.0"
     },
     "re-resizable": {
       "gzip": 4998,
@@ -1073,6 +1111,11 @@ export const packageSizes: SizeSnapshot = {
       "raw": 61816,
       "version": "0.31.0"
     },
+    "react-slider": {
+      "gzip": 3886,
+      "raw": 12171,
+      "version": "2.0.6"
+    },
     "react-smooth-collapse": {
       "gzip": 3190,
       "raw": 10157,
@@ -1108,6 +1151,11 @@ export const packageSizes: SizeSnapshot = {
       "raw": 3888,
       "version": "7.0.2"
     },
+    "react-switch": {
+      "gzip": 2553,
+      "raw": 7751,
+      "version": "7.1.0"
+    },
     "react-text-to-speech": {
       "gzip": 5747,
       "raw": 14972,
@@ -1122,6 +1170,11 @@ export const packageSizes: SizeSnapshot = {
       "gzip": 1061,
       "raw": 1932,
       "version": "8.3.0"
+    },
+    "react-toggle": {
+      "gzip": 2367,
+      "raw": 7044,
+      "version": "4.1.3"
     },
     "react-tooltip": {
       "gzip": 14592,

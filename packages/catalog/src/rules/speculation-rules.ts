@@ -40,4 +40,5 @@ export const speculationRules: Rule = {
       "a mouseover or touchstart listener on links that starts fetching the target before the click lands",
     ],
   },
+  guides: ["improve-next-page-load-performance"],
 };

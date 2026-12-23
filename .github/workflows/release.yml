@@ -44,15 +44,19 @@ jobs:
         run: pnpm verify
 
       - name: Create Version PR or publish to npm
-        uses: changesets/action@v1
+        # v2 is the line that supports changesets 3. v1 reads "New tag:" from
+        # the publish output, which changesets 3 no longer prints, so it
+        # published to npm but pushed no tags and cut no GitHub Release.
+        uses: changesets/action@v2
         with:
-          version: pnpm version-packages
-          publish: pnpm release
-          commit: "chore: version packages"
-          title: "chore: version packages"
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
         env:
+          # changelog-github looks up PRs and authors while versioning.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Read by the .npmrc that setup-node writes for registry-url.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           # id-token: write above lets npm attach a signed provenance
           # attestation instead of just publishing blind.
