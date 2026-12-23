@@ -9,7 +9,7 @@ export const temporal: Rule = {
   native: "Temporal",
   human: {
     explainer:
-      "These libraries exist because Date cannot do the job: it has no concept of a time zone beyond the host's, and adding a day across a daylight saving boundary gives the wrong answer. Temporal is the replacement, with ZonedDateTime carrying an IANA zone and arithmetic that respects it. It is not in every engine yet, so this is a plan rather than a deletion, and the honest move today is the official polyfill.",
+      "These libraries exist because Date cannot do the job: it has no concept of a time zone beyond the host's, and adding a day across a daylight saving boundary gives the wrong answer. Temporal is the replacement, with ZonedDateTime carrying an IANA zone and arithmetic that respects it. Every engine ships it now, but only recently, so check it against your support target first.",
     snippet: `const meeting = Temporal.ZonedDateTime.from(
   "2026-03-08T01:30:00-05:00[America/New_York]",
 );
@@ -22,7 +22,7 @@ meeting.add({ days: 1 }).toString();`,
   agent: {
     when: "doing date arithmetic or working with named time zones",
     unless: [
-      "You ship to Safari, or to any engine below Chrome {{chrome:temporal}} or Firefox {{firefox:temporal}}. Temporal is not available everywhere yet, so today this means adding @js-temporal/polyfill rather than removing a dependency, and that polyfill is larger than most of the libraries it would replace.",
+      "Your support target reaches below Chrome {{chrome:temporal}}, Firefox {{firefox:temporal}} or Safari {{safari:temporal}}. Safari was last to ship Temporal, so many people are still on a version without it. For them you would be adding @js-temporal/polyfill, which trades one dependency for another.",
       "You only format dates for display. Intl.DateTimeFormat already does that everywhere, and the date-format rule covers it. Temporal is for the arithmetic.",
       "You parse loose or non-ISO input. Temporal is deliberately strict and throws on anything ambiguous, which is the opposite of what moment was liked for.",
       "You depend on moment-timezone's bundled zone database at a pinned version, for example to reproduce a historical calculation. Temporal reads the zone data the engine ships, which moves under you.",

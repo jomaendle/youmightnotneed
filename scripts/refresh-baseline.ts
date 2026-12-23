@@ -51,6 +51,10 @@ const historyOutFile = join(
 const TRACKED_BROWSERS = ["chrome", "edge", "firefox", "safari"] as const;
 
 interface WebFeature {
+  /** "feature", or "moved" / "split" for an ID that is now a redirect. */
+  kind?: string;
+  redirect_target?: string;
+  redirect_targets?: string[];
   name?: string;
   status?: {
     baseline?: "high" | "low" | false;
@@ -108,6 +112,27 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+/*
+ * web-features keeps a renamed ID as a redirect: `kind` is "moved" or "split"
+ * and there is no name, status or support on it. Read as a feature, that is
+ * indistinguishable from one with limited availability and no data, so a rule
+ * on a renamed ID would sit there looking merely unsupported. That happened to
+ * masonry when it became grid-lanes, and the rule kept teaching syntax that
+ * had been replaced.
+ */
+const redirected = referenced.flatMap((id) => {
+  const feature = features[id];
+  if (feature?.kind !== "moved" && feature?.kind !== "split") return [];
+  const targets = feature.redirect_targets ?? [feature.redirect_target];
+  return [`${id} -> ${targets.join(", ")}`];
+});
+if (redirected.length > 0) {
+  console.error(
+    `web-features@${webFeaturesVersion} has renamed or split these featureIds:\n  ${redirected.join("\n  ")}\n\nPoint the rule at the new ID and re-read its snippet, since a rename usually means the syntax moved too.`,
+  );
+  process.exit(1);
+}
+
 /** Dates arrive as YYYY-MM-DD, sometimes prefixed with a range marker. */
 function cleanDate(value: string | undefined): string | null {
   if (!value) return null;
@@ -159,13 +184,6 @@ const SUPPORT_STANDINS: Record<string, string> = {
   "scroll-buttons": "css.selectors.scroll-button",
 };
 
-/**
- * Features with no aggregate support and no per-key data either, so there is
- * nothing to stand in. Masonry is the whole set today: web-features tracks it
- * with zero compat features because the syntax is not settled.
- */
-const NO_SUPPORT_DATA = new Set(["masonry"]);
-
 function hasNoTrackedVersion(support: Record<string, string | null>): boolean {
   return TRACKED_BROWSERS.every((browser) => support[browser] === null);
 }
@@ -181,13 +199,12 @@ function partialSupport(
   aggregate: Record<string, string | null>,
 ): { key: string; support: Record<string, string | null> } | null {
   if (!hasNoTrackedVersion(aggregate)) return null;
-  if (NO_SUPPORT_DATA.has(id)) return null;
 
   const key = SUPPORT_STANDINS[id];
   const byKey = feature.status?.by_compat_key;
   if (!(key && byKey)) {
     console.error(
-      `web-features publishes no aggregate support for "${id}", so its row would render as dashes in every browser. Name a compat key for it in SUPPORT_STANDINS in this script, or add it to NO_SUPPORT_DATA if it genuinely has no data. Its keys with data:\n  ${suggestKeys(byKey).join("\n  ")}`,
+      `web-features publishes no aggregate support for "${id}", so its row would render as dashes in every browser. Name a compat key for it in SUPPORT_STANDINS in this script. Its keys with data:\n  ${suggestKeys(byKey).join("\n  ")}`,
     );
     process.exit(1);
   }

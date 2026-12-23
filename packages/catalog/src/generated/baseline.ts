@@ -40,8 +40,8 @@ export interface BaselineSnapshot {
 }
 
 export const baselineSnapshot: BaselineSnapshot = {
-  "generatedOn": "2026-10-04",
-  "webFeaturesVersion": "3.40.1",
+  "generatedOn": "2026-12-23",
+  "webFeaturesVersion": "3.51.0",
   "features": {
     "aborting": {
       "name": "AbortController and AbortSignal",
@@ -59,9 +59,9 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "abortsignal-timeout": {
       "name": "AbortSignal.timeout()",
-      "baseline": "low",
+      "baseline": "high",
       "lowDate": "2024-04-18",
-      "highDate": null,
+      "highDate": "2026-10-18",
       "spec": "https://dom.spec.whatwg.org/#dom-abortsignal-timeout",
       "support": {
         "chrome": "124",
@@ -73,14 +73,14 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "anchor-positioning": {
       "name": "Anchor positioning",
-      "baseline": false,
-      "lowDate": null,
+      "baseline": "low",
+      "lowDate": "2026-12-08",
       "highDate": null,
       "spec": "https://drafts.csswg.org/css-anchor-position-1/#anchoring",
       "support": {
-        "chrome": null,
-        "edge": null,
-        "firefox": null,
+        "chrome": "157",
+        "edge": "157",
+        "firefox": "162",
         "safari": "27"
       },
       "partialSupport": null
@@ -115,9 +115,9 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "async-clipboard": {
       "name": "Async clipboard",
-      "baseline": "low",
+      "baseline": "high",
       "lowDate": "2024-06-11",
-      "highDate": null,
+      "highDate": "2026-12-11",
       "spec": "https://w3c.github.io/clipboard-apis/#async-clipboard-api",
       "support": {
         "chrome": "76",
@@ -311,15 +311,15 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "dialog-closedby": {
       "name": "<dialog closedby>",
-      "baseline": false,
-      "lowDate": null,
+      "baseline": "low",
+      "lowDate": "2026-12-14",
       "highDate": null,
       "spec": "https://html.spec.whatwg.org/multipage/interactive-elements.html#attr-dialog-closedby",
       "support": {
         "chrome": "134",
         "edge": "134",
         "firefox": "141",
-        "safari": null
+        "safari": "27.3"
       },
       "partialSupport": null
     },
@@ -474,6 +474,20 @@ export const baselineSnapshot: BaselineSnapshot = {
         "edge": "79",
         "firefox": "64",
         "safari": "16.4"
+      },
+      "partialSupport": null
+    },
+    "grid-lanes": {
+      "name": "Grid lanes",
+      "baseline": false,
+      "lowDate": null,
+      "highDate": null,
+      "spec": "https://drafts.csswg.org/css-grid-3/",
+      "support": {
+        "chrome": null,
+        "edge": null,
+        "firefox": null,
+        "safari": "27.2"
       },
       "partialSupport": null
     },
@@ -675,9 +689,9 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "intl-segmenter": {
       "name": "Intl.Segmenter",
-      "baseline": "low",
+      "baseline": "high",
       "lowDate": "2024-04-16",
-      "highDate": null,
+      "highDate": "2026-10-16",
       "spec": "https://tc39.es/ecma402/#segmenter-objects",
       "support": {
         "chrome": "87",
@@ -703,9 +717,9 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "light-dark": {
       "name": "light-dark()",
-      "baseline": "low",
+      "baseline": "high",
       "lowDate": "2024-05-13",
-      "highDate": null,
+      "highDate": "2026-11-13",
       "spec": "https://drafts.csswg.org/css-color-5/#light-dark",
       "support": {
         "chrome": "123",
@@ -726,20 +740,6 @@ export const baselineSnapshot: BaselineSnapshot = {
         "edge": "79",
         "firefox": "121",
         "safari": "16.4"
-      },
-      "partialSupport": null
-    },
-    "masonry": {
-      "name": "masonry",
-      "baseline": false,
-      "lowDate": null,
-      "highDate": null,
-      "spec": null,
-      "support": {
-        "chrome": null,
-        "edge": null,
-        "firefox": null,
-        "safari": null
       },
       "partialSupport": null
     },
@@ -927,14 +927,14 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "scroll-driven-animations": {
       "name": "Scroll-driven animations",
-      "baseline": false,
-      "lowDate": null,
+      "baseline": "low",
+      "lowDate": "2026-10-27",
       "highDate": null,
       "spec": "https://drafts.csswg.org/scroll-animations-1/",
       "support": {
         "chrome": "115",
         "edge": "115",
-        "firefox": null,
+        "firefox": "159",
         "safari": "26"
       },
       "partialSupport": null
@@ -1061,7 +1061,7 @@ export const baselineSnapshot: BaselineSnapshot = {
         "chrome": "109",
         "edge": "109",
         "firefox": null,
-        "safari": null
+        "safari": "27.3"
       },
       "partialSupport": null
     },
@@ -1074,7 +1074,7 @@ export const baselineSnapshot: BaselineSnapshot = {
       "support": {
         "chrome": "139",
         "edge": "139",
-        "firefox": null,
+        "firefox": "160",
         "safari": null
       },
       "partialSupport": null
@@ -1151,28 +1151,28 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "temporal": {
       "name": "Temporal",
-      "baseline": false,
-      "lowDate": null,
+      "baseline": "low",
+      "lowDate": "2026-12-14",
       "highDate": null,
       "spec": "https://tc39.es/proposal-temporal/",
       "support": {
         "chrome": "144",
         "edge": "144",
         "firefox": "139",
-        "safari": null
+        "safari": "27.3"
       },
       "partialSupport": null
     },
     "text-box": {
       "name": "text-box",
-      "baseline": false,
-      "lowDate": null,
+      "baseline": "low",
+      "lowDate": "2026-08-18",
       "highDate": null,
       "spec": "https://drafts.csswg.org/css-inline-3/#leading-trim",
       "support": {
         "chrome": "133",
         "edge": "133",
-        "firefox": null,
+        "firefox": "154",
         "safari": "18.2"
       },
       "partialSupport": null
@@ -1193,9 +1193,9 @@ export const baselineSnapshot: BaselineSnapshot = {
     },
     "text-wrap-balance": {
       "name": "text-wrap: balance",
-      "baseline": "low",
+      "baseline": "high",
       "lowDate": "2024-05-13",
-      "highDate": null,
+      "highDate": "2026-11-13",
       "spec": "https://drafts.csswg.org/css-text-4/#valdef-text-wrap-style-balance",
       "support": {
         "chrome": "114",

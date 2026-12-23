@@ -8,13 +8,13 @@ export const urlSearchParams: Rule = {
   featureIds: [],
   manualBaseline: {
     status: "widely",
-    verifiedOn: "2026-09-06",
-    note: "web-features folds URLSearchParams into the 'url' feature, which reports Chrome {{chrome:url}} and Safari {{safari:url}} because the URL constructor landed first. URLSearchParams itself is Chrome {{chrome:api.URLSearchParams}}, Firefox {{firefox:api.URLSearchParams}} and Safari {{safari:api.URLSearchParams}}. Deriving from 'url' would understate the floor by three Safari majors. Widely available on its own dates since 2017.",
+    verifiedOn: "2026-12-23",
+    note: "web-features folds URLSearchParams into the 'url' feature, which reports Chrome {{chrome:url}} and Safari {{safari:url}} because the URL constructor landed first. URLSearchParams itself is Chrome {{chrome:api.URLSearchParams}}, Firefox {{firefox:api.URLSearchParams}} and Safari {{safari:api.URLSearchParams}}. Deriving from 'url' would understate the floor by three Safari majors. Widely available on its own dates: the last engine to ship it was Edge, in April 2018.",
   },
   native: "URLSearchParams and the URL constructor",
   human: {
     explainer:
-      "URLSearchParams reads and writes query strings, handles percent-encoding in both directions, and gives you get, getAll, set, append and delete. new URL() does the same job for a whole address, so the hostname, the pathname and the search params come apart without a regular expression. Both have been in every browser since 2017 and in Node for as long, and both are what these libraries call underneath once you strip the option handling.",
+      "URLSearchParams reads and writes query strings, handles percent-encoding in both directions, and gives you get, getAll, set, append and delete. new URL() does the same job for a whole address, so the hostname, the pathname and the search params come apart without a regular expression. Both have been in every browser since 2018 and in Node for longer, and both are what these libraries call underneath once you strip the option handling.",
     snippet: `const url = new URL("/search?tag=css&tag=html&page=2", location.origin);
 
 url.searchParams.getAll("tag"); // ["css", "html"]

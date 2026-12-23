@@ -65,7 +65,7 @@ describe("listRules", () => {
       id: "css-masonry",
       title: "Masonry layouts",
       replaces: expect.arrayContaining(["react-masonry-css"]),
-      native: "CSS masonry item placement",
+      native: "display: grid-lanes",
     });
   });
 });

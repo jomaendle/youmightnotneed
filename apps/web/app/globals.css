@@ -405,7 +405,7 @@ dialog[open]::backdrop {
 }
 
 /*
- * Anchor positioning is not Baseline. Without it the popover falls back to the
+ * Anchor positioning is newly available. Without it the popover falls back to the
  * top layer's default centring, which is still usable, just not tethered.
  */
 @supports (anchor-name: --a) {

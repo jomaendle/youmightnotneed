@@ -8,8 +8,8 @@ export const scrollLock: Rule = {
   featureIds: [],
   manualBaseline: {
     status: "widely",
-    verifiedOn: "2026-09-06",
-    note: "web-features rolls the logical longhands (overscroll-behavior-block and -inline) into the 'overscroll-behavior' ID, which reports Chrome {{chrome:overscroll-behavior}}, Firefox {{firefox:overscroll-behavior}} and no Safari at all. All this rule uses is overscroll-behavior: contain, which BCD puts at Chrome {{chrome:css.properties.overscroll-behavior.contain}}, Firefox {{firefox:css.properties.overscroll-behavior.contain}} and Safari {{safari:css.properties.overscroll-behavior.contain}}. Deriving from that ID would badge a technique every engine has had for years as limited availability.",
+    verifiedOn: "2026-12-23",
+    note: "web-features reports 'overscroll-behavior' as Chrome {{chrome:overscroll-behavior}}, Firefox {{firefox:overscroll-behavior}} and no Safari at all, because it counts from the versions where the property also works on a container with nothing to scroll. This rule only uses overscroll-behavior: contain on an overlay that does scroll, which BCD puts at Chrome {{chrome:css.properties.overscroll-behavior.contain}}, Firefox {{firefox:css.properties.overscroll-behavior.contain}} and Safari {{safari:css.properties.overscroll-behavior.contain}}. Deriving from that ID would badge a technique every engine has had for years as limited availability.",
   },
   native: "overscroll-behavior: contain",
   human: {
@@ -32,9 +32,9 @@ body {
   agent: {
     when: "stopping the page behind a modal or drawer from scrolling when the overlay reaches its end",
     unless: [
-      "You need this to work everywhere today. web-features reports overscroll-behavior as limited availability, so verify against your support target rather than assuming it.",
+      "Your support target reaches below Safari {{safari:css.properties.overscroll-behavior.contain}}, the last engine to ship contain.",
       "You need the background genuinely frozen, not just unchained. iOS Safari in particular has a long history of scrolling the body anyway, which is the specific bug body-scroll-lock exists to work around.",
-      "The overlay itself does not scroll. overscroll-behavior only applies to a scroll container, so a short modal needs a different approach.",
+      "The overlay itself does not scroll. On a container with nothing to scroll, overscroll-behavior has no effect in Safari, or below Chrome {{chrome:overscroll-behavior}} or Firefox {{firefox:overscroll-behavior}}, so a short modal needs a different approach.",
       "You need to preserve and restore the scroll position across opening and closing.",
     ],
     snippet: `.drawer {

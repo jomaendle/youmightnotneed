@@ -67,7 +67,7 @@ export const NATIVE_USAGE: readonly Usage[] = [
     where: "The 'What do the tiers mean?' explainer.",
     instead: "@floating-ui/react.",
     fallback:
-      "Anchor positioning is Chromium-only, so elsewhere the popover opens centred rather than tethered to its trigger. It still opens, dismisses and traps focus.",
+      "The explainer is always open, inline under its button, and the button does nothing.",
     ruleId: "popover-anchor-positioning",
   },
   {

@@ -20,6 +20,19 @@ import {
 import { rules } from "./rules/index.ts";
 import type { Rule } from "./schema.ts";
 
+/**
+ * Some feature the committed snapshot has at this tier. Naming one by hand
+ * breaks the monthly refresh the day upstream promotes it, which
+ * anchor-positioning did twice.
+ */
+function featureIdAt(status: BaselineInfo["status"]): string {
+  const id = rules
+    .flatMap((rule) => rule.featureIds)
+    .find((featureId) => resolveFeature(featureId).status === status);
+  if (id === undefined) throw new Error(`no rule uses a ${status} feature`);
+  return id;
+}
+
 function ruleWith(overrides: Partial<Rule>): Rule {
   return {
     id: "fixture",
@@ -53,7 +66,7 @@ describe("resolveFeature", () => {
   });
 
   it("maps false to limited, with no date", () => {
-    const feature = resolveFeature("anchor-positioning");
+    const feature = resolveFeature(featureIdAt("limited"));
     expect(feature.status).toBe("limited");
     expect(featureSince(feature)).toBeNull();
   });
@@ -132,13 +145,14 @@ describe("resolveBaseline", () => {
   });
 
   it("reports the weakest of several features and names it", () => {
-    // Popover is newly available, anchor positioning is not there yet. A
-    // tooltip needs both, so the rule can only be as good as the worse one.
+    // A rule needs every feature it lists, so it can only be as good as the
+    // worse one.
+    const weakest = featureIdAt("limited");
     const info = resolveBaseline(
-      ruleWith({ featureIds: ["popover", "anchor-positioning"] }),
+      ruleWith({ featureIds: [featureIdAt("widely"), weakest] }),
     );
     expect(info.status).toBe("limited");
-    expect(info.limitedBy?.id).toBe("anchor-positioning");
+    expect(info.limitedBy?.id).toBe(weakest);
     expect(info.features).toHaveLength(2);
   });
 

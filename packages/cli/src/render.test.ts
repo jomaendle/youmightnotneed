@@ -1,4 +1,4 @@
-import { analyze, rules } from "@jomae/catalog";
+import { analyze, resolveBaseline, rules } from "@jomae/catalog";
 import { describe, expect, it } from "vitest";
 import { createPalette } from "./colors.ts";
 import { renderJson, renderReport } from "./render.ts";
@@ -56,8 +56,14 @@ describe("renderReport", () => {
   });
 
   it("names the feature that caps a multi-feature rule", () => {
+    // Found rather than named: a rule stops being capped the month its last
+    // feature is promoted, and that should not break the refresh.
+    const capped = rules.find(
+      (rule) => resolveBaseline(rule).limitedBy !== null,
+    );
+    if (capped === undefined) throw new Error("no rule is capped any more");
     const output = render({
-      dependencies: { "@floating-ui/react": "^0.26.0" },
+      dependencies: { [capped.replaces[0] as string]: "^1.0.0" },
     });
     expect(output).toContain("capped by");
   });

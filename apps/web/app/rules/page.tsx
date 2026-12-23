@@ -251,10 +251,10 @@ export default function RulesPage() {
         <h2 className="text-subsection mb-2">Why a rule sits in a tier</h2>
         <p className="text-compact text-fg-muted max-w-[62ch]">
           A rule is only as available as its least-supported required feature. A
-          tooltip needs the Popover API and CSS anchor positioning, and anchor
-          positioning has not reached Baseline, so the whole rule reads as
-          limited even though half of it is available everywhere. The weakest
-          link is what decides whether you can ship it.
+          carousel needs scroll snap plus browser-generated buttons and markers,
+          and only Chromium has the last two, so the whole rule reads as limited
+          even though scroll snap is available everywhere. The weakest link is
+          what decides whether you can ship it.
         </p>
       </section>
     </div>

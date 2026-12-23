@@ -7,8 +7,8 @@ import { BrowserSupport } from "./browser-support";
  * A handful of features report no support row at all, because one small part
  * of them has shipped nowhere. Rendering `feature.support` for those produces
  * four dashes, which reads as "no engine has this" when the part actually in
- * use shipped years ago. Anchor positioning and ::scroll-button are both in
- * that state.
+ * use shipped years ago. Anchor positioning and ::scroll-button have both been
+ * in that state.
  *
  * Two pages need this and each had its own copy, which had already drifted in
  * wording and in the order of the note against the chips. The decision lives

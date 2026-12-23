@@ -7,7 +7,7 @@ import { TIERS } from "@/lib/tiers";
  *
  * Uses the Popover API for the top layer, light dismiss and Escape handling,
  * with CSS anchor positioning to tether it to the trigger. No JavaScript, and
- * no positioning library. Anchor positioning is not Baseline yet, so where it
+ * no positioning library. Anchor positioning is only newly available, so where it
  * is missing the popover still opens, just centred rather than tethered.
  */
 export function TierHelp() {

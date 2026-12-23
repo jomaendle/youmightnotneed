@@ -100,7 +100,7 @@ function compare(
   }
 
   // `?? false` to match how refresh-baseline.ts writes the snapshot. A
-  // feature web-features publishes with no status at all, masonry today,
+  // feature web-features publishes with no status at all, as masonry was,
   // becomes `false` there and would read as `unknown` here, so the two
   // disagreed by construction and the report opened with a regression that
   // was never real. Read it the same way the writer does.
