@@ -1,5 +1,12 @@
 # youmightnotneed-mcp
 
+## 0.5.2
+
+### Patch Changes
+
+- Updated dependencies [[`3b56ccd`](https://github.com/jomaendle/youmightnotneed/commit/3b56ccdd3ae4605f1f20a47bd237c5d6919c10d6)]:
+  - @jomae/catalog@0.12.0
+
 ## 0.5.1
 
 ### Patch Changes
