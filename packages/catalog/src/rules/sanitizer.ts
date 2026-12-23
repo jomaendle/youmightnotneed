@@ -26,7 +26,7 @@ export const sanitizer: Rule = {
     unless: [
       "You support Safari, which has not shipped it, or browsers below Chrome {{chrome:api.Element.setHTML}} or Firefox {{firefox:api.Element.setHTML}}. Those still need the library, so the gain today is loading it on demand. Never fall back to a plain innerHTML assignment.",
       "The HTML is sanitized on a server. setHTML is a DOM method, and Node has no equivalent.",
-      "You rely on what DOMPurify keeps by default. The native default also drops img elements, style and data-* attributes, and it removes a disallowed element together with its text, where DOMPurify keeps the text.",
+      "You rely on what DOMPurify keeps by default. The native default also drops img, button and form elements, and the class, id, style and data-* attributes. It removes a disallowed element together with its text, where DOMPurify keeps the text.",
       "You use DOMPurify hooks to rewrite nodes as they pass through, such as adding rel to every link. The native configuration is a list of names with no callback.",
       "Your framework takes a string, as dangerouslySetInnerHTML does. setHTML writes to an element, so you would call it from a ref.",
     ],

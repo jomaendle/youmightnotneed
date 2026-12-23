@@ -8,7 +8,8 @@
  *
  * Numbers come from bundlephobia. When it will not answer for a package that
  * has no size yet, `--missing` builds the package here instead and marks the
- * entry, so a new rule does not wait on a third party.
+ * entry, so a new rule does not wait on a third party. A full run rebuilds
+ * the marked entries bundlephobia still refuses.
  *
  * Existing entries survive a failed fetch, so one flaky request cannot quietly
  * erase the data. Packages that fail are reported at the end.
@@ -204,9 +205,12 @@ for (let i = 0; i < packages.length; i += CONCURRENCY) {
   const results = await Promise.all(
     batch.map(async (pkg) => {
       const fetched = await fetchSize(pkg);
+      // A full run stamps today's date, so an entry that was built here last
+      // time is built again, not carried forward under a date it never had.
+      const mayBuild = onlyMissing || existing[pkg]?.measured === "local";
       return [
         pkg,
-        fetched ?? (onlyMissing ? await buildSize(pkg) : null),
+        fetched ?? (mayBuild ? await buildSize(pkg) : null),
       ] as const;
     }),
   );
@@ -219,7 +223,8 @@ for (let i = 0; i < packages.length; i += CONCURRENCY) {
       // A package known to be unbuildable keeps its old number without
       // tripping the guard. Otherwise the first time a sized package joins
       // UNSIZEABLE, every later refresh bails and the snapshot freezes.
-      // The same goes for one bundlephobia refused before and refuses again.
+      // The same goes for one that bundlephobia refuses and that no longer
+      // builds here.
       if (!(UNSIZEABLE.has(pkg) || previous.measured)) fellBack.push(pkg);
       failed.push(`${pkg} (kept previous value)`);
     } else {

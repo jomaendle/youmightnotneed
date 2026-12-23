@@ -52,16 +52,24 @@ export async function measureLocally(
     const input = join(src, "entry.js");
     const name = JSON.stringify(pkg);
     writeFileSync(input, `import * as all from ${name};\nexport { all };\n`);
+    const unresolved: string[] = [];
     const { output } = await build({
       input,
       cwd: dir,
       write: false,
-      logLevel: "silent",
+      // The bundler leaves an import it cannot find out of the bundle and only
+      // warns, which would record a size that is too small.
+      onLog: (_level, log) => {
+        if (log.code === "UNRESOLVED_IMPORT") unresolved.push(log.message);
+      },
       platform: "browser",
       external: (id) => peers.some((p) => id === p || id.startsWith(`${p}/`)),
       transform: { define: { "process.env.NODE_ENV": '"production"' } },
       output: { minify: true, codeSplitting: false },
     });
+    if (unresolved.length > 0) {
+      throw new Error(`unresolved import: ${unresolved.join("; ")}`);
+    }
     const code = output
       .map((file) => (file.type === "chunk" ? file.code : ""))
       .join("");

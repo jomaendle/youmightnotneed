@@ -93,7 +93,10 @@ jobs:
         with:
           title: "Refresh Baseline and bundle size snapshots"
           commit-message: "chore: refresh Baseline and bundle size snapshots"
-          branch: chore/refresh-data
+          # One branch per base. The action force-pushes this branch, so a run
+          # on a rule branch would otherwise overwrite the open monthly PR into
+          # main with that branch's commits.
+          branch: ${{ github.ref_name == 'main' && 'chore/refresh-data' || format('chore/refresh-data-{0}', github.ref_name) }}
           body: |
             Regenerated from the latest `web-features` and bundlephobia.
 
