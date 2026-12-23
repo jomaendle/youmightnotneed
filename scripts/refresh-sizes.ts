@@ -105,42 +105,51 @@ function readExisting(): {
 /** Why the last attempt for a package failed, for the summary. */
 const reasons = new Map<string, string>();
 
+type Attempt =
+  | { entry: SizeEntry }
+  | {
+      reason: string /** Absent when asking again is pointless. */;
+      retryInMs?: number;
+    };
+
+/** One request. Decides what the answer means, and leaves waiting to the caller. */
+async function requestSize(pkg: string, backoff: number): Promise<Attempt> {
+  const res = await fetch(`${API}?package=${encodeURIComponent(pkg)}`, {
+    headers: { "User-Agent": USER_AGENT },
+  });
+  if (res.status === 429) {
+    const asked = Number(res.headers.get("retry-after")) * 1000 || 0;
+    const reason = `rate limited, asked to wait ${asked / 1000}s`;
+    // Longer than this run is willing to wait, so do not ask again early.
+    if (asked > MAX_WAIT_MS) return { reason };
+    return { reason, retryInMs: Math.max(asked, 2 * backoff) };
+  }
+  if (!res.ok) return { reason: `HTTP ${res.status}` };
+  const json = (await res.json()) as Partial<{
+    gzip: number;
+    size: number;
+    version: string;
+  }>;
+  if (typeof json.gzip !== "number") {
+    return { reason: "no gzip size in the response" };
+  }
+  const { gzip, size: raw = gzip, version = "unknown" } = json;
+  return { entry: { gzip, raw, version } };
+}
+
 async function fetchSize(pkg: string): Promise<SizeEntry | null> {
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
-    try {
-      const res = await fetch(`${API}?package=${encodeURIComponent(pkg)}`, {
-        headers: { "User-Agent": USER_AGENT },
-      });
-      if (res.status === 429) {
-        const asked = Number(res.headers.get("retry-after")) * 1000 || 0;
-        reasons.set(pkg, `rate limited, asked to wait ${asked / 1000}s`);
-        // Longer than this run is willing to wait, so do not ask again early.
-        if (asked > MAX_WAIT_MS) return null;
-        await sleep(Math.max(asked, 2000 * 2 ** attempt));
-        continue;
-      }
-      if (!res.ok) {
-        reasons.set(pkg, `HTTP ${res.status}`);
-        return null;
-      }
-      const json = (await res.json()) as {
-        gzip?: number;
-        size?: number;
-        version?: string;
-      };
-      if (typeof json.gzip !== "number") {
-        reasons.set(pkg, "no gzip size in the response");
-        return null;
-      }
-      return {
-        gzip: json.gzip,
-        raw: json.size ?? json.gzip,
-        version: json.version ?? "unknown",
-      };
-    } catch (error) {
-      reasons.set(pkg, error instanceof Error ? error.message : String(error));
-      await sleep(1000 * 2 ** attempt);
-    }
+    const backoff = 1000 * 2 ** attempt;
+    const result = await requestSize(pkg, backoff).catch(
+      (error: unknown): Attempt => ({
+        reason: error instanceof Error ? error.message : String(error),
+        retryInMs: backoff,
+      }),
+    );
+    if ("entry" in result) return result.entry;
+    reasons.set(pkg, result.reason);
+    if (result.retryInMs === undefined) return null;
+    await sleep(result.retryInMs);
   }
   return null;
 }
