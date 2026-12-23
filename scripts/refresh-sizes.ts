@@ -38,8 +38,21 @@ const outFile = join(here, "../packages/catalog/src/generated/sizes.ts");
 const API = "https://bundlephobia.com/api/size";
 const USER_AGENT =
   "youmightnotneed/refresh-sizes (+https://github.com/jomaendle/youmightnotneed)";
-const CONCURRENCY = 3;
-const DELAY_MS = 350;
+
+/**
+ * `--missing` measures only packages that have no size yet, for a new rule.
+ * The full run asks for every package, bundlephobia rate-limits that, and one
+ * fall-back discards the lot, new measurements included. Existing entries and
+ * their date are left alone here, so nothing old is stamped as fresh.
+ */
+const onlyMissing = process.argv.includes("--missing");
+
+// A handful of packages can afford to go one at a time and wait out a rate
+// limit. Hundreds cannot.
+const CONCURRENCY = onlyMissing ? 1 : 3;
+const DELAY_MS = onlyMissing ? 5000 : 350;
+const ATTEMPTS = onlyMissing ? 6 : 4;
+const MAX_WAIT_MS = 60_000;
 
 interface SizeEntry {
   gzip: number;
@@ -89,29 +102,43 @@ function readExisting(): {
   }
 }
 
+/** Why the last attempt for a package failed, for the summary. */
+const reasons = new Map<string, string>();
+
 async function fetchSize(pkg: string): Promise<SizeEntry | null> {
-  for (let attempt = 0; attempt < 4; attempt += 1) {
+  for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
     try {
       const res = await fetch(`${API}?package=${encodeURIComponent(pkg)}`, {
         headers: { "User-Agent": USER_AGENT },
       });
       if (res.status === 429) {
-        await sleep(2000 * 2 ** attempt);
+        const asked = Number(res.headers.get("retry-after")) * 1000 || 0;
+        reasons.set(pkg, `rate limited, asked to wait ${asked / 1000}s`);
+        // Longer than this run is willing to wait, so do not ask again early.
+        if (asked > MAX_WAIT_MS) return null;
+        await sleep(Math.max(asked, 2000 * 2 ** attempt));
         continue;
       }
-      if (!res.ok) return null;
+      if (!res.ok) {
+        reasons.set(pkg, `HTTP ${res.status}`);
+        return null;
+      }
       const json = (await res.json()) as {
         gzip?: number;
         size?: number;
         version?: string;
       };
-      if (typeof json.gzip !== "number") return null;
+      if (typeof json.gzip !== "number") {
+        reasons.set(pkg, "no gzip size in the response");
+        return null;
+      }
       return {
         gzip: json.gzip,
         raw: json.size ?? json.gzip,
         version: json.version ?? "unknown",
       };
-    } catch {
+    } catch (error) {
+      reasons.set(pkg, error instanceof Error ? error.message : String(error));
       await sleep(1000 * 2 ** attempt);
     }
   }
@@ -121,15 +148,8 @@ async function fetchSize(pkg: string): Promise<SizeEntry | null> {
 const claimed = [...new Set(rules.flatMap((r) => r.replaces))].sort();
 const { fetchedOn: existingDate, sizes: existing } = readExisting();
 
-/**
- * `--missing` measures only packages that have no size yet, for a new rule.
- * The full run asks for every package, bundlephobia rate-limits that, and one
- * fall-back discards the lot, new measurements included. Existing entries and
- * their date are left alone here, so nothing old is stamped as fresh.
- */
-const onlyMissing = process.argv.includes("--missing");
 const packages = onlyMissing
-  ? claimed.filter((pkg) => !existing[pkg] && !UNSIZEABLE.has(pkg))
+  ? claimed.filter((pkg) => !(existing[pkg] || UNSIZEABLE.has(pkg)))
   : claimed;
 if (onlyMissing && packages.length === 0) {
   console.info("Every claimed package already has a size.");
@@ -165,7 +185,7 @@ for (let i = 0; i < packages.length; i += CONCURRENCY) {
       if (!UNSIZEABLE.has(pkg)) fellBack.push(pkg);
       failed.push(`${pkg} (kept previous value)`);
     } else {
-      failed.push(pkg);
+      failed.push(`${pkg} (${reasons.get(pkg) ?? "unknown reason"})`);
     }
   }
   process.stdout.write(
