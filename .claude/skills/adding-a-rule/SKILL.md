@@ -131,6 +131,11 @@ survive a failed fetch. Check the output of `refresh:sizes` for "No size for N
 package(s)". That means a typo in `replaces`, since the rule can never match
 a package that doesn't exist on npm.
 
+bundlephobia rate-limits a full run and may block a cloud machine outright.
+`pnpm refresh:sizes --missing` asks only for packages with no size yet. The
+"Refresh Baseline data" workflow has the same choice: run it on your branch
+with sizes set to `missing`, and it opens a pull request into that branch.
+
 ## 6. Verify
 
 ```

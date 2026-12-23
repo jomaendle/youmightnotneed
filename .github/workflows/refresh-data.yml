@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
+    inputs:
+      sizes:
+        description: "Bundle sizes to fetch. Use missing on a branch that adds a rule."
+        type: choice
+        options: [all, missing]
+        default: all
 
 jobs:
   refresh:
@@ -63,7 +69,7 @@ jobs:
       # got the tiers right is worth opening without it, so this step is
       # allowed to fail: refresh:sizes keeps the previous measurement for any
       # package it could not reach, and exits non-zero only if one is lost.
-      - run: pnpm refresh:sizes
+      - run: pnpm refresh:sizes ${{ inputs.sizes == 'missing' && '--missing' || '' }}
         continue-on-error: true
 
       # A tier change re-renders the skill's catalog reference, since it prints

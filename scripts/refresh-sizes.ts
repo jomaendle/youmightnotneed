@@ -59,18 +59,25 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * committed sizes. A missing file is different and genuinely fine, because
  * there is nothing to lose.
  */
-function readExisting(): Record<string, SizeEntry> {
-  if (!existsSync(outFile)) return {};
+function readExisting(): {
+  fetchedOn: string;
+  sizes: Record<string, SizeEntry>;
+} {
+  if (!existsSync(outFile)) {
+    return { fetchedOn: new Date().toISOString().slice(0, 10), sizes: {} };
+  }
   const source = readFileSync(outFile, "utf8");
   const start = source.indexOf("{", source.indexOf("packageSizes"));
   const end = source.lastIndexOf("}");
   try {
     if (start === -1) throw new Error("no packageSizes object found");
     const parsed = JSON.parse(source.slice(start, end + 1)) as {
+      fetchedOn?: string;
       sizes?: Record<string, SizeEntry>;
     };
     if (!parsed.sizes) throw new Error("no sizes map in packageSizes");
-    return parsed.sizes;
+    if (!parsed.fetchedOn) throw new Error("no fetchedOn in packageSizes");
+    return { fetchedOn: parsed.fetchedOn, sizes: parsed.sizes };
   } catch (error) {
     console.error(
       `\nCould not read the committed snapshot at ${outFile}: ${error instanceof Error ? error.message : error}.`,
@@ -111,9 +118,24 @@ async function fetchSize(pkg: string): Promise<SizeEntry | null> {
   return null;
 }
 
-const packages = [...new Set(rules.flatMap((r) => r.replaces))].sort();
-const existing = readExisting();
-const sizes: Record<string, SizeEntry> = {};
+const claimed = [...new Set(rules.flatMap((r) => r.replaces))].sort();
+const { fetchedOn: existingDate, sizes: existing } = readExisting();
+
+/**
+ * `--missing` measures only packages that have no size yet, for a new rule.
+ * The full run asks for every package, bundlephobia rate-limits that, and one
+ * fall-back discards the lot, new measurements included. Existing entries and
+ * their date are left alone here, so nothing old is stamped as fresh.
+ */
+const onlyMissing = process.argv.includes("--missing");
+const packages = onlyMissing
+  ? claimed.filter((pkg) => !existing[pkg] && !UNSIZEABLE.has(pkg))
+  : claimed;
+if (onlyMissing && packages.length === 0) {
+  console.info("Every claimed package already has a size.");
+  process.exit(0);
+}
+const sizes: Record<string, SizeEntry> = onlyMissing ? { ...existing } : {};
 const failed: string[] = [];
 /**
  * Claimed packages that had a size and could not fetch one now, so their old
@@ -196,7 +218,10 @@ for (const key of Object.keys(sizes).sort()) {
   if (value) ordered[key] = value;
 }
 
-const fetchedOn = new Date().toISOString().slice(0, 10);
+// The oldest measurement decides the date, so a partial run keeps the old one.
+const fetchedOn = onlyMissing
+  ? existingDate
+  : new Date().toISOString().slice(0, 10);
 
 writeFileSync(
   outFile,
