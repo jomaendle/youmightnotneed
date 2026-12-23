@@ -14,7 +14,7 @@ export const scrollLock: Rule = {
   native: "overscroll-behavior: contain",
   human: {
     explainer:
-      "Reaching the end of a scrollable modal and having the page behind it start scrolling is scroll chaining. overscroll-behavior: contain stops the scroll at that boundary, which is the behaviour body-scroll-lock reimplements by fixing the body and compensating for the scrollbar. contain also disables pull-to-refresh inside that element, which is usually what you want in a drawer. Note that a modal opened with showModal() already blocks background scrolling, so check whether you need this at all.",
+      "Reaching the end of a scrollable modal and having the page behind it start scrolling is scroll chaining. overscroll-behavior: contain stops the scroll at that boundary, which is the behaviour body-scroll-lock reimplements by fixing the body and compensating for the scrollbar. contain also disables pull-to-refresh inside that element, which is usually what you want in a drawer. A modal opened with showModal() needs it too: the page behind is inert, but it still scrolls.",
     snippet: `.drawer,
 .modal-body {
   overflow-y: auto;
@@ -45,4 +45,5 @@ body {
       "setting document.body.style.overflow to hidden when an overlay opens, and restoring it on close",
     ],
   },
+  guides: ["prevent-page-scroll-under-modal-dialog"],
 };

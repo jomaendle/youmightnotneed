@@ -48,11 +48,11 @@ export const baselineHistory: BaselineHistory = {
       "month": "2026-12",
       "generatedOn": "2026-12-23",
       "webFeaturesVersion": "3.51.0",
-      "ruleCount": 81,
+      "ruleCount": 85,
       "tally": {
-        "widely": 55,
+        "widely": 58,
         "newly": 15,
-        "limited": 11,
+        "limited": 12,
         "unknown": 0
       }
     }

@@ -38,4 +38,5 @@ export const clipboard: Rule = {
       "an off-screen textarea or contenteditable element created only so text can be selected and execCommand'd",
     ],
   },
+  guides: ["copy-button"],
 };

@@ -28,7 +28,7 @@ export const progressIndicator: Rule = {
   agent: {
     when: "showing that work is happening, or how far along it is",
     unless: [
-      "You need a circular ring. The element draws a bar, and the pseudo-elements that style it are not a shape you can bend into an arc, so a ring is still SVG or a conic-gradient on your own markup.",
+      "You need a circular ring that shows a value, in browsers below Chrome {{chrome:css.types.attr.type_function}}, Firefox {{firefox:css.types.attr.type_function}} or Safari {{safari:css.types.attr.type_function}}. A conic-gradient on the element draws the ring, but before typed attr() the gradient cannot read the value attribute, so a script has to copy it into a custom property.",
       "The design is a branded multi-part animation, such as bouncing dots or a pulsing logo. Those are several moving elements and a progress element is one.",
       "You need a page-level loading bar tied to route changes, which is what nprogress is: the visual is trivial and the router integration and its timing are the library.",
       "Your styling has to match across engines exactly. The pseudo-elements differ between Blink, WebKit and Gecko, and accent-color only recolours the default rendering rather than restyling it.",
@@ -39,4 +39,5 @@ export const progressIndicator: Rule = {
       "a wrapper div whose inline width is set to a percentage string to draw a filled bar",
     ],
   },
+  guides: ["progress", "progress-ring", "spinner"],
 };
