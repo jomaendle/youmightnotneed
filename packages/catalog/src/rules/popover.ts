@@ -52,7 +52,7 @@ export const popover: Rule = {
       "You need collision handling beyond position-try-fallbacks, such as shifting along an axis to stay in view rather than flipping.",
       "You need an arrow that tracks the trigger across a flip.",
       "A popover must stay open while a second one opens, or nest inside another. Auto popovers close their ancestors.",
-      "You need hover-with-intent timing. The interestfor attribute covers it, but so far only Chromium ships it, from Chrome {{chrome:interest-invokers}}.",
+      "You need hover-with-intent timing. The interestfor attribute covers it, but so far only Chromium ships it, from Chrome {{chrome:html.elements.button.interestfor}}.",
     ],
     snippet: `<button popovertarget="p" id="t">Open</button>
 <div popover id="p">Content</div>

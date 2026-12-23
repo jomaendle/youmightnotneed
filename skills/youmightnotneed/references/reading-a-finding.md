@@ -38,9 +38,9 @@ Five things, in the order they matter:
 | `unverified` | The catalog could not resolve support | Treat as limited and check MDN |
 
 A rule is only as available as the least-supported feature it requires.
-Tooltips need both the Popover API and CSS anchor positioning, and anchor
-positioning has not reached Baseline, so the whole rule reads as limited even
-though half of it is everywhere. That is the honest reading: the weakest part
+A carousel needs scroll snap plus browser-generated buttons and markers, and
+only Chromium has the last two, so the whole rule reads as limited even though
+scroll snap is everywhere. That is the honest reading: the weakest part
 decides whether it ships.
 
 Where a project states its own support target, in a CLAUDE.md, an AGENTS.md,
