@@ -16,7 +16,7 @@ export interface SupportClaims {
  * and MDN's browser-compat-data. No rule writes a version number by hand.
  */
 export const supportClaims: SupportClaims = {
-  "generatedOn": "2026-12-23",
+  "generatedOn": "2027-01-01",
   "webFeaturesVersion": "3.51.0",
   "bcdVersion": "8.1.14",
   "claims": {

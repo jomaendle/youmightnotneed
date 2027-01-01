@@ -55,6 +55,18 @@ export const baselineHistory: BaselineHistory = {
         "limited": 12,
         "unknown": 0
       }
+    },
+    {
+      "month": "2027-01",
+      "generatedOn": "2027-01-01",
+      "webFeaturesVersion": "3.51.0",
+      "ruleCount": 85,
+      "tally": {
+        "widely": 58,
+        "newly": 15,
+        "limited": 12,
+        "unknown": 0
+      }
     }
   ]
 };
