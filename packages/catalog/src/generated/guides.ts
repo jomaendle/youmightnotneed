@@ -17,7 +17,7 @@ export interface GuideSnapshot {
  * IDs and categories only. None of their prose is vendored here.
  */
 export const guideSnapshot: GuideSnapshot = {
-  "fetchedOn": "2026-12-23",
+  "fetchedOn": "2027-01-01",
   "version": "1.0.5",
   "repo": "https://github.com/GoogleChrome/modern-web-guidance",
   "guides": {

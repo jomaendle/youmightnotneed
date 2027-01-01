@@ -28,7 +28,7 @@ export interface LintRuleSnapshot {
  * their implementations are vendored here, only the names.
  */
 export const lintRuleSnapshot: LintRuleSnapshot = {
-  "fetchedOn": "2026-12-23",
+  "fetchedOn": "2027-01-01",
   "sources": [
     {
       "prefix": "unicorn",

@@ -40,7 +40,7 @@ export interface BaselineSnapshot {
 }
 
 export const baselineSnapshot: BaselineSnapshot = {
-  "generatedOn": "2026-12-23",
+  "generatedOn": "2027-01-01",
   "webFeaturesVersion": "3.51.0",
   "features": {
     "aborting": {
